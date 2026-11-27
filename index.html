@@ -1424,6 +1424,13 @@ async function loadRewards(){
       const el=document.createElement('div');
       el.className='reward';
 
+      if(r.imageUrl){
+        const image=document.createElement('img');
+        image.src=r.imageUrl; image.alt=r.name||r.rewardName||'รูปของรางวัล';
+        image.loading='lazy';
+        image.style.cssText='display:block;width:100%;max-height:190px;object-fit:cover;border-radius:12px;margin:0 0 12px';
+        el.appendChild(image);
+      }
       const title=document.createElement('h3');
       title.textContent=r.name||r.rewardName||'ของรางวัล';
 
