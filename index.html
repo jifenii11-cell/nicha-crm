@@ -1426,9 +1426,41 @@ async function loadRewards(){
 
       if(r.imageUrl){
         const image=document.createElement('img');
-        image.src=r.imageUrl; image.alt=r.name||r.rewardName||'รูปของรางวัล';
+        let imageUrl=String(r.imageUrl||'').trim();
+
+        // รองรับ URL รูปภาพทั่วไป และ Google Drive File ID
+        if(imageUrl && !/^https?:\/\//i.test(imageUrl)){
+          imageUrl='https://drive.google.com/thumbnail?id='+
+            encodeURIComponent(imageUrl)+'&sz=w800';
+        }
+
+        // แปลงลิงก์ Google Drive แบบ uc?export=view&id=...
+        // และแบบ /file/d/FILE_ID/view ให้เป็น thumbnail URL
+        if(imageUrl.includes('drive.google.com')){
+          let fileId='';
+          const queryMatch=imageUrl.match(/[?&]id=([^&]+)/);
+          const pathMatch=imageUrl.match(/\/file\/d\/([^/?]+)/);
+
+          if(queryMatch) fileId=queryMatch[1];
+          else if(pathMatch) fileId=pathMatch[1];
+
+          if(fileId){
+            try{fileId=decodeURIComponent(fileId);}catch(e){}
+            imageUrl='https://drive.google.com/thumbnail?id='+
+              encodeURIComponent(fileId)+'&sz=w800';
+          }
+        }
+
+        image.alt=r.name||r.rewardName||'รูปของรางวัล';
         image.loading='lazy';
-        image.style.cssText='display:block;width:100%;max-height:190px;object-fit:cover;border-radius:12px;margin:0 0 12px';
+        image.style.cssText='display:block;width:100%;max-height:190px;object-fit:cover;border-radius:12px;margin:0 0 12px;background:#eee8dc';
+
+        image.onerror=function(){
+          this.style.display='none';
+          console.error('โหลดรูปของรางวัลไม่สำเร็จ:',r.imageUrl);
+        };
+
+        image.src=imageUrl;
         el.appendChild(image);
       }
       const title=document.createElement('h3');
