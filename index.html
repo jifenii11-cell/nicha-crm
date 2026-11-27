@@ -830,22 +830,6 @@ body{
   .quick span:last-child{font-size:10px}
 }
 
-
-/* ===== NICHA SPA BRAND MARK: visual-only enhancement ===== */
-.brand-name{
-  display:flex;flex-direction:column;align-items:center;gap:7px;
-  font-size:27px;letter-spacing:3px;color:#f7d77e;
-}
-.brand-name:before{
-  content:"N";display:flex;align-items:center;justify-content:center;
-  width:48px;height:48px;border-radius:50%;
-  border:2px double #f3cf70;
-  background:radial-gradient(circle at 35% 25%,#fff0ad 0,#b47a1d 42%,#3a2004 78%);
-  color:#fff0b4;font-family:Georgia,serif;font-size:31px;font-weight:bold;
-  box-shadow:inset 0 0 0 3px #5b3507,inset 0 0 0 5px #d9aa47,0 0 16px #e9b94355;
-  text-shadow:0 2px 5px #3a2004;
-}
-.brand-sub{letter-spacing:.5px}
 </style>
 </head>
 
@@ -855,7 +839,7 @@ body{
 <header class="top">
   <div class="brand">
     <div>
-      <div class="brand-name">NICHA SPA</div>
+      <div class="brand-name">NICHA MEMBER</div>
       <div class="brand-sub">ณิชานวดเพื่อสุขภาพ · Loyalty Club</div>
     </div>
     <div class="status" id="connectionStatus">กำลังเชื่อมต่อ…</div>
@@ -1655,11 +1639,34 @@ async function loadRewards(){
       const el=document.createElement('div');
       el.className='reward';
 
-      if(r.imageUrl){
+      // Reward image display: support current and common legacy image fields.
+      const rewardImageUrl=String(
+        r.imageUrl||r.imageURL||r.image||r.photoUrl||r.photo||''
+      ).trim();
+
+      if(rewardImageUrl){
         const image=document.createElement('img');
-        image.src=r.imageUrl; image.alt=r.name||r.rewardName||'รูปของรางวัล';
+        image.alt=r.name||r.rewardName||'รูปของรางวัล';
         image.loading='lazy';
-        image.style.cssText='display:block;width:100%;max-height:190px;object-fit:cover;border-radius:12px;margin:0 0 12px';
+        image.decoding='async';
+        image.style.cssText='display:block;width:100%;max-height:210px;min-height:130px;object-fit:contain;background:linear-gradient(145deg,#fff8e7,#ead6a6);border:1px solid #d2ae60;border-radius:14px;padding:8px;box-sizing:border-box;margin:0 0 12px';
+
+        // Convert Google Drive share links to a display-friendly thumbnail URL.
+        const driveIdMatch=rewardImageUrl.match(/(?:id=|\/d\/)([a-zA-Z0-9_-]{20,})/);
+        const displayUrl=driveIdMatch
+          ?'https://drive.google.com/thumbnail?id='+driveIdMatch[1]+'&sz=w1000'
+          :rewardImageUrl;
+
+        image.onerror=function(){
+          if(driveIdMatch && image.dataset.fallback!=='1'){
+            image.dataset.fallback='1';
+            image.src='https://drive.google.com/uc?export=view&id='+driveIdMatch[1];
+          }else{
+            image.onerror=null;
+            image.style.display='none';
+          }
+        };
+        image.src=displayUrl;
         el.appendChild(image);
       }
       const title=document.createElement('h3');
