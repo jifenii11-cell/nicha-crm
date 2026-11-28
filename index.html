@@ -1391,7 +1391,16 @@ function nichaStartActivityTracking_(){
           eventType:eventType, page:page, sessionId:sessionId,
           userAgent:navigator.userAgent
         };
-        fetch(API_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),keepalive:true}).catch(()=>{});
+        // ส่งผ่าน JSONP เหมือน API เดิมของระบบ เพื่อหลีกเลี่ยงปัญหา CORS/redirect ของ Apps Script
+        jsonp('customerActivityTrack',{
+          idToken:idToken,
+          eventType:eventType,
+          page:page,
+          sessionId:sessionId,
+          userAgent:navigator.userAgent
+        }).then(result=>{
+          if(!result || !result.success) console.warn('NICHA activity tracker:', result && result.message || 'บันทึกไม่สำเร็จ');
+        }).catch(err=>console.warn('NICHA activity tracker:',err));
       }catch(err){ console.warn('NICHA activity tracker:',err); }
     }
     sendActivity('pageview');
