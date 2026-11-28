@@ -1368,6 +1368,46 @@ function jsonp(action,params={}){
   });
 }
 
+/* NICHA CUSTOMER ACTIVITY TRACKER — opt-in, records navigation only */
+function nichaStartActivityTracking_(){
+  try{
+    if(!window.liff || !liff.getIDToken) return;
+    const consentKey='nicha_activity_consent_v1';
+    let consent=localStorage.getItem(consentKey);
+    if(consent===null){
+      consent=window.confirm('NICHA ขออนุญาตบันทึกเฉพาะหน้าที่สมาชิกเปิดและกิจกรรมการใช้งาน เพื่อให้พนักงานช่วยดูแลได้ดีขึ้น โดยไม่บันทึกข้อความที่พิมพ์หรือข้อมูลส่วนตัวในแบบฟอร์ม ต้องการอนุญาตหรือไม่?')?'yes':'no';
+      localStorage.setItem(consentKey,consent);
+    }
+    if(consent!=='yes') return;
+
+    const sessionId='nicha_'+Date.now()+'_'+Math.random().toString(36).slice(2,10);
+    let lastSent=0;
+    async function sendActivity(eventType){
+      const now=Date.now();
+      if(eventType==='heartbeat' && now-lastSent<55000) return;
+      lastSent=now;
+      try{
+        const idToken=liff.getIDToken();
+        if(!idToken) return;
+        const active=document.querySelector('.page.active');
+        const page=(active && active.id) || document.title || 'member';
+        const body={
+          action:'customerActivityTrack', idToken:idToken,
+          eventType:eventType, page:page, sessionId:sessionId,
+          userAgent:navigator.userAgent
+        };
+        fetch(API_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),keepalive:true}).catch(()=>{});
+      }catch(err){ console.warn('NICHA activity tracker:',err); }
+    }
+    sendActivity('pageview');
+    setInterval(()=>sendActivity('heartbeat'),60000);
+    document.addEventListener('click',function(ev){
+      const target=ev.target && ev.target.closest ? ev.target.closest('.nav-btn,[data-page]') : null;
+      if(target) setTimeout(()=>sendActivity('action'),250);
+    },true);
+  }catch(err){ console.warn('NICHA activity tracker disabled:',err); }
+}
+
 /* START LINE */
 async function startApp(){
   try{
@@ -1382,6 +1422,7 @@ async function startApp(){
 
     const profile=await liff.getProfile();
     lineUserId=profile.userId;
+    nichaStartActivityTracking_();
 
     document.getElementById('connectionStatus').textContent='เชื่อมต่อแล้ว';
 
