@@ -4,19 +4,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#303A24">
+<meta name="theme-color" content="#687054">
 <title>NICHA CRM | สมาชิก</title>
 <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 
 <style>
 :root{
-  --green:#465137;
-  --green2:#596448;
-  --gold:#C6AD7A;
-  --cream:#F6F5EF;
-  --ink:#30352B;
-  --muted:#77796B;
-  --line:#E6E7DF;
+  --green:#123d32;
+  --green2:#1d5143;
+  --gold:#c9a96e;
+  --cream:#f7f3e9;
+  --ink:#26352f;
+  --muted:#78827b;
+  --line:#e8e1d3;
 }
 
 *{box-sizing:border-box}
@@ -36,20 +36,20 @@ button{cursor:pointer}
   margin:auto;
   min-height:100vh;
   padding-bottom:85px;
-  background:#FAFAF7
+  background:#fbfaf6
 }
 
 .top{
-  background:#465137;
+  background:linear-gradient(135deg,#0d3028,#1d5143);
   color:white;
   padding:22px 20px 25px;
   border-radius:0 0 26px 26px
 }
 
 .brand{display:flex;justify-content:space-between}
-.brand-name{font-size:13px;letter-spacing:2px;color:#E8D8B2}
+.brand-name{font-size:13px;letter-spacing:2px;color:#ead7ad}
 .brand-sub{font-size:11px;color:#d9dfd9;margin-top:4px}
-.status{font-size:11px;color:#E8D8B2}
+.status{font-size:11px;color:#ead7ad}
 
 .content{padding:18px 16px}
 .page{display:none}
@@ -69,28 +69,28 @@ button{cursor:pointer}
 }
 
 .member-card{
-  background:#465137;
+  background:linear-gradient(135deg,#174638,#0b2d25);
   color:white;
-  border:1px solid #D8D4C5;
+  border:1px solid #b99a61;
   border-radius:20px;
   padding:20px;
   margin-top:-2px;
-  box-shadow:0 4px 14px #303A2412
+  box-shadow:0 10px 24px #153c3022
 }
 
 .card-head{display:flex;justify-content:space-between}
-.card-label{font-size:10px;letter-spacing:2px;color:#E8D8B2}
+.card-label{font-size:10px;letter-spacing:2px;color:#e4d0a5}
 
 .tier{
   border:1px solid var(--gold);
   border-radius:20px;
   padding:5px 11px;
   font-size:10px;
-  color:#F0E1BC
+  color:#f3dfb4
 }
 
 .member-name{font-size:23px;font-weight:bold;margin:22px 0 3px}
-.member-phone{font-size:12px;color:#E1E2D6}
+.member-phone{font-size:12px;color:#d3ddd6}
 
 .points-row{
   display:flex;
@@ -100,8 +100,8 @@ button{cursor:pointer}
   gap:12px
 }
 
-.points-number{font-size:38px;color:#F0DDAA;font-weight:bold}
-.points-caption{font-size:11px;color:#E6E5D8;margin-top:5px}
+.points-number{font-size:38px;color:#f0d7a3;font-weight:bold}
+.points-caption{font-size:11px;color:#e0e6df;margin-top:5px}
 
 .visit-mini{
   text-align:right;
@@ -110,19 +110,19 @@ button{cursor:pointer}
   border-left:1px solid #ffffff35
 }
 
-.visit-mini-label{font-size:10px;letter-spacing:1.2px;color:#E8D8B2}
-.visit-mini-number{font-size:25px;font-weight:bold;color:#F0DDAA;margin-top:5px;white-space:nowrap}
-.visit-mini-caption{font-size:10px;color:#E6E5D8;margin-top:3px}
+.visit-mini-label{font-size:10px;letter-spacing:1.2px;color:#ead7ad}
+.visit-mini-number{font-size:25px;font-weight:bold;color:#f0d7a3;margin-top:5px;white-space:nowrap}
+.visit-mini-caption{font-size:10px;color:#e0e6df;margin-top:3px}
 
 .card-foot{border-top:1px solid #ffffff2b;margin-top:18px;padding-top:13px}
 .progress-line{height:6px;background:#ffffff35;border-radius:8px;overflow:hidden;margin:9px 0 6px}
-.progress-fill{height:100%;width:0;background:#E8D8B2;transition:width .3s}
+.progress-fill{height:100%;width:0;background:#ead7ad;transition:width .3s}
 
 .progress-text{
   display:flex;
   justify-content:space-between;
   font-size:10px;
-  color:#E6E5D8;
+  color:#e0e6df;
   gap:8px
 }
 
@@ -141,13 +141,13 @@ button{cursor:pointer}
   overflow:hidden;
   min-width:0;
   min-height:115px;
-  border:1px solid #C6AD7A;
+  border:1px solid #c9a96e;
   border-radius:15px;
-  background:#465137;
+  background:linear-gradient(145deg,#1d5143,#0d3028);
   color:#fff;
   padding:12px 5px;
   text-align:center;
-  box-shadow:0 3px 9px #303A2410;
+  box-shadow:0 5px 13px #123d321c;
   transition:transform .2s,box-shadow .2s
 }
 
@@ -158,7 +158,7 @@ button{cursor:pointer}
   left:0;
   width:100%;
   height:4px;
-  background:#C6AD7A
+  background:linear-gradient(90deg,#a98243,#f2dfb5,#a98243)
 }
 
 .quick::after{
@@ -168,14 +168,14 @@ button{cursor:pointer}
   height:90px;
   right:-38px;
   bottom:-43px;
-  border:1px solid #C6AD7A33;
+  border:1px solid #d8bd8060;
   border-radius:50%;
   pointer-events:none
 }
 
 .quick:active{
   transform:scale(.97);
-  box-shadow:0 2px 7px #303A2430
+  box-shadow:0 2px 7px #123d3230
 }
 
 .quick .ico{
@@ -186,11 +186,11 @@ button{cursor:pointer}
   width:45px;
   height:45px;
   margin:3px auto 9px;
-  border:1px solid #C6AD7A;
+  border:1px solid #d7b978;
   border-radius:50%;
-  background:#E9E3D3;
+  background:linear-gradient(145deg,#f5e6c5,#c9a96e);
   font-size:23px;
-  box-shadow:0 2px 5px #00000012
+  box-shadow:0 3px 10px #00000025
 }
 
 .quick span:last-child{
@@ -199,7 +199,7 @@ button{cursor:pointer}
   z-index:1;
   font-size:11px;
   font-weight:bold;
-  color:#F4E8CA;
+  color:#f5e7c7;
   line-height:1.4
 }
 
@@ -324,20 +324,20 @@ button{cursor:pointer}
 .privilege-condition{font-size:11px;color:#9a7842;line-height:1.6;margin-top:6px}
 
 .visit-card{
-  background:#465137;
+  background:linear-gradient(135deg,#174638,#0b2d25);
   color:white;
-  border:1px solid #D8D4C5;
-  border-radius:18px;
+  border:1px solid var(--gold);
+  border-radius:20px;
   padding:20px;
   margin:12px 0;
-  box-shadow:0 4px 14px #303A2412
+  box-shadow:0 10px 24px #153c3022
 }
 
-.visit-label{font-size:11px;letter-spacing:1.5px;color:#E8D8B2}
-.visit-number{font-size:54px;font-weight:bold;color:#F0DDAA;text-align:center;margin:12px 0 0}
-.visit-caption{text-align:center;font-size:12px;color:#E6E5D8}
+.visit-label{font-size:11px;letter-spacing:1.5px;color:#ead7ad}
+.visit-number{font-size:54px;font-weight:bold;color:#f0d7a3;text-align:center;margin:12px 0 0}
+.visit-caption{text-align:center;font-size:12px;color:#e0e6df}
 .visit-progress{height:9px;background:#ffffff35;border-radius:10px;overflow:hidden;margin:14px 0 8px}
-.visit-progress-fill{height:100%;width:0;background:#E8D8B2;border-radius:10px;transition:width .3s}
+.visit-progress-fill{height:100%;width:0;background:#ead7ad;border-radius:10px;transition:width .3s}
 
 .visit-reward{
   background:white;
@@ -438,16 +438,16 @@ button{cursor:pointer}
 
 /* ===== NICHA LUXURY OLIVE & CHAMPAGNE THEME ===== */
 :root{
-  --green:#41472a;
-  --green2:#626947;
+  --green:#687054;
+  --green2:#7b8062;
   --gold:#b9a071;
   --cream:#f5ecdc;
-  --ink:#4b5231;
+  --ink:#505542;
   --muted:#898875;
   --line:#d9c9a8;
 }
 body{
-  background:#41472a;
+  background:#687054;
   color:var(--ink);
 }
 .app{
@@ -458,7 +458,7 @@ body{
   background:
     radial-gradient(ellipse at 8% 15%,#a4a17a30 0 2%,transparent 22%),
     radial-gradient(ellipse at 96% 82%,#c5b58a24 0 2%,transparent 24%),
-    linear-gradient(135deg,#70785a,#4b5231 58%,#73785b);
+    linear-gradient(135deg,#70785a,#596348 58%,#73785b);
   color:#f7efdf;
   border-radius:0 0 26px 26px;
   border-bottom:1px solid #c8b17e;
@@ -468,7 +468,7 @@ body{
 .brand-sub{color:#f2eadb}
 .status{color:#ead9b5}
 .content{background:#f5ecdc}
-.section-title,.panel-title{color:#555b38}
+.section-title,.panel-title{color:#555b45}
 .section-sub{color:#8b8977}
 .member-card{
   position:relative;
@@ -477,7 +477,7 @@ body{
     radial-gradient(ellipse at 100% 20%,#b6aa8140 0 2%,transparent 26%),
     radial-gradient(ellipse at 0% 100%,#c6b78d35 0 2%,transparent 23%),
     linear-gradient(135deg,#fbf5e9,#f1e6d3);
-  color:#4b5231;
+  color:#505542;
   border:1px solid #bda878;
   border-radius:25px;
   padding:23px;
@@ -487,15 +487,15 @@ body{
 .tier{border-color:#b9a071;background:#f8f1e5;color:#6a684f}
 .member-name{color:#515743;font-family:Georgia,"Noto Serif Thai",serif;font-size:27px}
 .member-phone,.points-caption,.visit-mini-caption{color:#777762}
-.points-number,.visit-mini-number{color:#4b5231}
+.points-number,.visit-mini-number{color:#596348}
 .visit-mini{border-left:1px solid #d7c8a9}
 .card-foot{border-top:1px solid #d8c9aa}
 .progress-text{color:#696b55}
 .progress-line{background:#e5dac3}
-.progress-fill{background:#41472a}
+.progress-fill{background:#687054}
 .quick{
   background:linear-gradient(145deg,#fbf5e9,#f0e5d2);
-  color:#555b38;
+  color:#555b45;
   border:1px solid #c5ad7d;
   border-radius:19px;
   box-shadow:0 5px 14px #4b503f18,inset 0 0 0 3px #fbf5e9,inset 0 0 0 4px #dfcfad;
@@ -508,7 +508,7 @@ body{
   color:#8d805d;
   box-shadow:0 3px 10px #766b4b18;
 }
-.quick span:last-child{color:#555b38}
+.quick span:last-child{color:#555b45}
 .panel,.reward,.visit-reward{
   background:#fbf6eb;
   border:1px solid #d9c9a8;
@@ -516,28 +516,28 @@ body{
   box-shadow:0 4px 12px #555b4510;
 }
 .item{border-bottom-color:#e5dac5}
-.item-title,.visit-history-title{color:#555b38}
+.item-title,.visit-history-title{color:#555b45}
 .item-meta,.visit-history-meta{color:#898875}
-.btn{background:#41472a;color:#fff8e9}
+.btn{background:#687054;color:#fff8e9}
 .btn.gold{background:#c2aa79;color:#4e503d}
-.back{color:#41472a}
+.back{color:#687054}
 .field label{color:#666a53}
-.field input{background:#fffaf1;border-color:#d9c9a8;color:#4b5231}
+.field input{background:#fffaf1;border-color:#d9c9a8;color:#505542}
 .notice{color:#898875}
-.reward h3,.visit-reward h3,.privilege-name{color:#555b38}
+.reward h3,.visit-reward h3,.privilege-name{color:#555b45}
 .reward .cost,.privilege-condition,.coupon-tag{color:#9b875c}
 .coupon-box{
   background:#fbf5e9;
   border-color:#b9a071;
-  color:#4b5231;
+  color:#505542;
 }
-.coupon-box h3{color:#555b38}
+.coupon-box h3{color:#555b45}
 .coupon-discount{color:#9b875c}
 .coupon-nav-btn{background:#f8f0e2;color:#786b4b;border-color:#c5ad7d}
 .privilege{border-bottom-color:#e5dac5}
 .privilege-detail{color:#898875}
 .visit-card{
-  background:linear-gradient(135deg,#70785a,#4b5231);
+  background:linear-gradient(135deg,#70785a,#596348);
   color:#f8f0e2;
   border:1px solid #c5ad7d;
   box-shadow:0 10px 24px #343b2825;
@@ -555,8 +555,8 @@ body{
   box-shadow:0 -5px 18px #4b503f12;
 }
 .nav-btn{color:#9a957f}
-.nav-btn.active{color:#41472a}
-.toast{background:#4b5231;color:#fff8e9}
+.nav-btn.active{color:#687054}
+.toast{background:#596348;color:#fff8e9}
 .member-disabled-banner{background:#f8e9e2;border-color:#d7a89a;color:#8d4037}
 @media(max-width:360px){
   .member-card{padding:19px}
@@ -567,10 +567,10 @@ body{
   background:
     radial-gradient(ellipse at 100% 0%,#d8c6a025 0 2%,transparent 32%),
     radial-gradient(ellipse at 0% 100%,#f5ecdc18 0 2%,transparent 28%),
-    linear-gradient(135deg,#626947 0%,#41472a 52%,#4b5231 100%);
+    linear-gradient(135deg,#7b8062 0%,#687054 52%,#596348 100%);
   color:#f5ecdc;
   border:1px solid #c6ad7a;
-  box-shadow:inset 0 0 0 4px #41472a,inset 0 0 0 5px #c6ad7a,0 12px 25px #343b2838;
+  box-shadow:inset 0 0 0 4px #687054,inset 0 0 0 5px #c6ad7a,0 12px 25px #343b2838;
 }
 .member-card .card-label,
 .member-card .visit-mini-label{color:#e8d9b8}
@@ -599,12 +599,12 @@ body{
   background:
     radial-gradient(ellipse at 100% 15%,#d8c6a033 0 2%,transparent 28%),
     radial-gradient(ellipse at 0% 100%,#f5ebd322 0 2%,transparent 25%),
-    linear-gradient(135deg,#626947 0%,#41472a 52%,#4b5231 100%);
+    linear-gradient(135deg,#7b8062 0%,#687054 52%,#505a43 100%);
   color:#f5ebdd;
   border:1px solid #c6ad7a;
   border-radius:25px;
   padding:23px;
-  box-shadow:inset 0 0 0 4px #41472a,inset 0 0 0 5px #c6ad7a,0 12px 25px #343b2838;
+  box-shadow:inset 0 0 0 4px #687054,inset 0 0 0 5px #c6ad7a,0 12px 25px #343b2838;
 }
 .member-card .card-label,
 .member-card .visit-mini-label{color:#ead9b5}
@@ -631,8 +631,8 @@ body{
    ปรับเฉพาะ CSS / หน้าตา ไม่เปลี่ยน JavaScript หรือ API
    ========================================================= */
 :root{
-  --green:#41472a;
-  --green2:#626947;
+  --green:#4a2b08;
+  --green2:#6c410d;
   --gold:#d6a43e;
   --cream:#fff0cf;
   --ink:#432b12;
@@ -761,7 +761,7 @@ body{
   border-radius:18px;
   box-shadow:0 4px 13px #8b5a1420;
 }
-.panel-title{color:#626947}
+.panel-title{color:#6c410d}
 .item{border-bottom-color:#ead7ae}
 .item-title{color:#59370e}
 .item-meta{color:#967747}
@@ -786,10 +786,10 @@ body{
   border-color:#dfbd70;
   background:linear-gradient(145deg,#fff9ea,#f9e8c3);
 }
-.reward h3{color:#626947}
+.reward h3{color:#6c410d}
 .reward .cost{color:#956719}
 .coupon-box{background:#fff8e8;border-color:#d7a844}
-.coupon-box h3,.privilege-name{color:#626947}
+.coupon-box h3,.privilege-name{color:#6c410d}
 .coupon-nav-btn{
   border-color:#d5a342;background:#fff4d8;color:#70430b;
 }
@@ -842,22 +842,22 @@ body{
 
 
 /* ===== FINAL VISUAL REDESIGN: NICHA SPA GOLD MEMBER ===== */
-:root{--green:#261704;--green2:#41472a;--gold:#e9bd55;--cream:#242a17;--ink:#f8e7b9;--muted:#d0b879;--line:#b98528}
+:root{--green:#261704;--green2:#4a2b08;--gold:#e9bd55;--cream:#1b1003;--ink:#f8e7b9;--muted:#d0b879;--line:#b98528}
 html,body{background:#160d02!important;color:#f7e5b1!important}
 body{background:radial-gradient(ellipse at 50% 0%,#573500 0,#261602 42%,#100900 100%)!important}
-.app{background:linear-gradient(180deg,#242a17,#2b1904 55%,#160d02)!important;box-shadow:0 0 45px #000!important}
+.app{background:linear-gradient(180deg,#1b1003,#2b1904 55%,#160d02)!important;box-shadow:0 0 45px #000!important}
 .top{position:relative;overflow:hidden;text-align:center;background:linear-gradient(145deg,#5d3905,#241300 55%,#120900)!important;border-radius:0 0 26px 26px;border:1px solid #dcae43;border-top:0;box-shadow:inset 0 -3px 0 #704607,0 8px 20px #0009;padding:28px 18px 30px!important}
 .top:before,.top:after{content:"✿";position:absolute;font-size:72px;color:#e7b849;opacity:.35;pointer-events:none;text-shadow:0 0 15px #e7b849}
 .top:before{left:-8px;bottom:-17px;transform:rotate(-25deg)}.top:after{right:-8px;top:7px;transform:rotate(20deg)}
 .brand{position:relative;z-index:1;display:block!important}.brand-name{font-family:Georgia,serif;font-size:25px!important;letter-spacing:3px;color:#ffe18a!important;text-shadow:0 2px 1px #5a3300,0 0 12px #e7b849}.brand-sub{font-size:12px!important;color:#f5dfaa!important}.status{position:absolute;right:0;top:0;color:#e8c66d!important}
 .content{padding:18px 14px!important}.section-title,.panel-title{color:#f1cd72!important}.section-sub{color:#c9ae71!important}
-.member-card{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 88% 82%,#95620b66,transparent 30%),radial-gradient(ellipse at 8% 0%,#f0c45b22,transparent 35%),linear-gradient(135deg,#70480a 0%,#3a2405 45%,#242a17 100%)!important;color:#ffedc4!important;border:2px solid #e8b94d!important;border-radius:25px!important;padding:22px!important;box-shadow:inset 0 0 0 3px #382100,inset 0 0 0 5px #b78020,inset 0 0 24px #e7b84935,0 14px 25px #000b!important}
+.member-card{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 88% 82%,#95620b66,transparent 30%),radial-gradient(ellipse at 8% 0%,#f0c45b22,transparent 35%),linear-gradient(135deg,#70480a 0%,#3a2405 45%,#1b1003 100%)!important;color:#ffedc4!important;border:2px solid #e8b94d!important;border-radius:25px!important;padding:22px!important;box-shadow:inset 0 0 0 3px #382100,inset 0 0 0 5px #b78020,inset 0 0 24px #e7b84935,0 14px 25px #000b!important}
 .member-card:before{content:"";position:absolute;inset:8px;border:1px solid #f3d47d88;border-radius:18px;pointer-events:none;z-index:-1}
 .member-card:after{content:"✿";position:absolute;right:-10px;bottom:-26px;font-size:130px;line-height:1;color:#eac15c30;text-shadow:0 0 20px #e6b44344;pointer-events:none;z-index:-1}
 .card-label{color:#ffe29a!important;letter-spacing:2px}.tier{background:linear-gradient(145deg,#fbe5a0,#a56b13)!important;color:#2b1802!important;border:1px solid #ffe8a5!important;box-shadow:inset 0 1px 2px #fff8d9,0 3px 7px #0008}
 .member-name{color:#fff1c9!important;text-shadow:0 2px 3px #0009}.member-phone{color:#f1dca8!important}.points-number,.visit-mini-number{color:#ffe08a!important;text-shadow:0 2px 3px #0009}.points-caption,.visit-mini-label,.visit-mini-caption,.progress-text{color:#f2dfb4!important}.visit-mini{border-left:1px solid #e6c16b88!important}.card-foot{border-top:1px solid #e6c16b88!important}.progress-line{height:9px!important;background:#100900!important;border:1px solid #bd8c2d}.progress-fill{background:linear-gradient(90deg,#9c650b,#ffe68d,#b47b17)!important;box-shadow:0 0 8px #e9bd55}
 .quick-grid{gap:9px!important;margin:18px 0!important}.quick{background:linear-gradient(145deg,#f8df96 0%,#bd8423 22%,#593504 23%,#211302 100%)!important;color:#fff1c9!important;border:2px solid #e7b94b!important;border-radius:17px!important;min-height:116px!important;box-shadow:inset 0 0 0 2px #4c2b02,inset 0 0 0 4px #c18a27,0 7px 14px #0009!important}.quick:before{height:3px!important;background:linear-gradient(90deg,#7e4c07,#fff0b2,#9d640e)!important}.quick:after{border-color:#f1d07866!important}.quick .ico{background:linear-gradient(145deg,#fff2c4,#d8a63e)!important;color:#4b2b03!important;border:2px solid #f4d77d!important;box-shadow:inset 0 2px 4px #fff9dd,0 4px 8px #0008!important}.quick span:last-child{color:#ffe8ad!important;text-shadow:0 1px 3px #000!important}
-.panel{background:linear-gradient(145deg,#3a2508,#242a17)!important;border:1px solid #c18a2b!important;border-radius:18px!important;color:#f8e7b9!important;box-shadow:inset 0 0 0 2px #6c450d,0 7px 16px #0007!important}.item{border-bottom-color:#9d742c!important}.item-title,.field label{color:#f5d98e!important}.item-meta,.empty{color:#d0b879!important}.item-points{color:#f4d580!important}.btn{background:linear-gradient(145deg,#eac45e,#8b570b)!important;color:#241400!important;border:1px solid #ffe5a0!important;box-shadow:inset 0 1px 2px #fff8d7,0 4px 8px #0007!important}.btn.gold{background:linear-gradient(145deg,#fff0b5,#bd8423)!important;color:#281700!important}.back{color:#f1cd72!important}.field input{background:#242a17!important;color:#ffedc4!important;border:1px solid #b98528!important}.nav-btn{color:#d9bd77!important}.nav-btn.active{background:linear-gradient(145deg,#8b570b,#291803)!important;color:#ffe7a1!important;border:1px solid #e9bd55!important;box-shadow:inset 0 0 0 2px #6f450b,0 3px 10px #0008!important}.toast{background:#5b3707!important;color:#ffedc4!important}.member-disabled-banner{background:#321a06!important;border-color:#c88735!important;color:#ffdfb4!important}
+.panel{background:linear-gradient(145deg,#3a2508,#1b1003)!important;border:1px solid #c18a2b!important;border-radius:18px!important;color:#f8e7b9!important;box-shadow:inset 0 0 0 2px #6c450d,0 7px 16px #0007!important}.item{border-bottom-color:#9d742c!important}.item-title,.field label{color:#f5d98e!important}.item-meta,.empty{color:#d0b879!important}.item-points{color:#f4d580!important}.btn{background:linear-gradient(145deg,#eac45e,#8b570b)!important;color:#241400!important;border:1px solid #ffe5a0!important;box-shadow:inset 0 1px 2px #fff8d7,0 4px 8px #0007!important}.btn.gold{background:linear-gradient(145deg,#fff0b5,#bd8423)!important;color:#281700!important}.back{color:#f1cd72!important}.field input{background:#1b1003!important;color:#ffedc4!important;border:1px solid #b98528!important}.nav-btn{color:#d9bd77!important}.nav-btn.active{background:linear-gradient(145deg,#8b570b,#291803)!important;color:#ffe7a1!important;border:1px solid #e9bd55!important;box-shadow:inset 0 0 0 2px #6f450b,0 3px 10px #0008!important}.toast{background:#5b3707!important;color:#ffedc4!important}.member-disabled-banner{background:#321a06!important;border-color:#c88735!important;color:#ffdfb4!important}
 @media(max-width:380px){.member-card{padding:18px!important}.quick-grid{gap:7px!important}}
 
 
@@ -930,7 +930,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#573500 0,#261602 42%,#100900 
 .history-group .item-meta{line-height:1.5}
 .member-info-card{padding:17px;border:1px solid #c9ad72;border-radius:20px;background:linear-gradient(150deg,#fffdf7,#f3ead8);box-shadow:0 8px 20px #47391b12;color:#3d4936}
 .member-info-heading{display:flex;align-items:center;gap:12px;padding-bottom:15px;margin-bottom:14px;border-bottom:1px solid #dfd1b3}
-.member-info-emblem{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid #c5a45e;background:#41472a;color:#f8edcf;font-family:Georgia,serif;font-size:22px}
+.member-info-emblem{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid #c5a45e;background:#687054;color:#f8edcf;font-family:Georgia,serif;font-size:22px}
 .member-info-kicker{font-size:10px;letter-spacing:1.5px;color:#9a7b3f}
 .member-info-heading-title{font-size:17px;font-weight:700;color:#4b5740;margin-top:3px}
 .member-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -938,302 +938,11 @@ body{background:radial-gradient(ellipse at 50% 0%,#573500 0,#261602 42%,#100900 
 .member-info-cell span,.member-info-stats span{display:block;font-size:11px;color:#8b806b;margin-bottom:6px}
 .member-info-cell strong{display:block;font-size:13px;line-height:1.5;overflow-wrap:anywhere;color:#394638;font-weight:600}
 .member-info-stats{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
-.member-info-stats>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-radius:12px;background:#41472a;color:#f8edcf}
+.member-info-stats>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-radius:12px;background:#687054;color:#f8edcf}
 .member-info-stats span{color:#e5d8b9;margin:0}
 .member-info-stats strong{font-size:14px;color:#fff0c9;text-align:right}
 .member-info-note{font-size:11px;line-height:1.7;color:#8b806b;margin:14px 2px 0}
 @media(max-width:360px){.member-info-grid{grid-template-columns:1fr}.history-summary-card strong{font-size:18px}}
-
-/* NICHA INDEX — EMERALD GREEN COLOR ONLY (no layout or logic changes) */
-:root{
-  --green:#465137;
-  --green2:#596448;
-  --gold:#c6a36b;
-  --cream:#f5f0e5;
-  --ink:#303A24;
-  --muted:#78837b;
-  --line:#dfd2b8;
-}
-html,body{background:#E5DDC9!important;color:#303A24!important}
-body{background:radial-gradient(ellipse at 50% 0%,#fffaf0 0,#f0e9dc 52%,#e4dac9 100%)!important}
-.app{background:linear-gradient(180deg,#f8f4eb,#f1eadc 60%,#f7f2e8)!important;box-shadow:0 0 35px #163d3020!important}
-.top{background:radial-gradient(ellipse at 8% 15%,#c6a36b25 0 2%,transparent 22%),radial-gradient(ellipse at 96% 82%,#c6a36b1d 0 2%,transparent 24%),linear-gradient(135deg,#064333 0%,#043326 55%,#242a17 100%)!important;border-bottom:1px solid #c6a36b!important;box-shadow:0 7px 20px #063b2e30!important}
-.top:before,.top:after{color:#c6a36b!important;text-shadow:0 0 12px #c6a36b30!important}
-.brand-name{color:#e8d5ad!important;text-shadow:none!important}
-.brand-sub{color:#f3ead8!important}
-.status{color:#e8d5ad!important}
-.content{background:#f5f0e5!important}
-.section-title,.panel-title{color:#303A24!important}
-.section-sub{color:#78837b!important}
-.member-card{background:radial-gradient(ellipse at 88% 82%,#c6a36b30,transparent 30%),radial-gradient(ellipse at 8% 0%,#e8d5ad20,transparent 35%),linear-gradient(135deg,#465137 0%,#303A24 52%,#242a17 100%)!important;color:#f5f0e5!important;border-color:#c6a36b!important;box-shadow:inset 0 0 0 3px #303A24,inset 0 0 0 5px #c6a36b,0 12px 25px #063b2e30!important}
-.member-card:before{border-color:#e8d5ad65!important}
-.member-card:after{color:#c6a36b25!important;text-shadow:none!important}
-.member-card .card-label,.member-card .visit-mini-label{color:#e8d5ad!important}
-.member-card .tier{background:#f5f0e51a!important;color:#f5f0e5!important;border-color:#e8d5ad!important;box-shadow:none!important}
-.member-card .member-name{color:#fffaf0!important;text-shadow:none!important}
-.member-card .member-phone,.member-card .points-caption,.member-card .visit-mini-caption,.member-card .progress-text{color:#e9e4d7!important}
-.member-card .points-number,.member-card .visit-mini-number{color:#e8c985!important;text-shadow:none!important}
-.member-card .visit-mini,.member-card .card-foot{border-color:#f5f0e555!important}
-.member-card .progress-line{background:#f5f0e530!important;border-color:#c6a36b!important}
-.member-card .progress-fill{background:linear-gradient(90deg,#9d7b42,#f0d9a5,#c6a36b)!important;box-shadow:none!important}
-.quick{background:linear-gradient(145deg,#465137 0%,#303A24 55%,#242a17 100%)!important;color:#f5f0e5!important;border-color:#c6a36b!important;box-shadow:inset 0 0 0 2px #303A24,inset 0 0 0 4px #c6a36b,0 6px 14px #063b2e25!important}
-.quick:before{background:linear-gradient(90deg,#987640,#f0d9a5,#c6a36b)!important}
-.quick:after{border-color:#e8d5ad55!important}
-.quick .ico{background:linear-gradient(145deg,#f5e8cc,#c6a36b)!important;color:#303A24!important;border-color:#e8d5ad!important;box-shadow:0 3px 10px #0002!important}
-.quick span:last-child{color:#f5e8cc!important;text-shadow:none!important}
-.panel,.reward,.visit-reward{background:linear-gradient(145deg,#fffdf8,#f5f0e5)!important;border-color:#dfd2b8!important;color:#303A24!important;box-shadow:0 4px 12px #063b2e0d!important}
-.item{border-bottom-color:#e4dac8!important}
-.item-title,.visit-history-title{color:#303A24!important}
-.item-meta,.visit-history-meta,.notice,.empty,.loader{color:#78837b!important}
-.item-points{color:#303A24!important}
-.plus{color:#247a53!important}.minus{color:#b94a43!important}
-.btn{background:linear-gradient(145deg,#465137,#303A24)!important;color:#fffaf0!important;border-color:#c6a36b!important;box-shadow:0 4px 8px #063b2e20!important}
-.btn.gold{background:linear-gradient(145deg,#ead5a7,#c6a36b)!important;color:#303A24!important}
-.back{color:#303A24!important}
-.field label{color:#53645a!important}
-.field input{background:#fffdf8!important;color:#303A24!important;border-color:#dfd2b8!important}
-.reward h3,.visit-reward h3,.privilege-name,.coupon-box h3{color:#303A24!important}
-.reward .cost,.privilege-condition,.coupon-tag,.coupon-discount{color:#9a7845!important}
-.coupon-box{background:#fffdf8!important;border-color:#c6a36b!important;color:#303A24!important}
-.coupon-nav-btn{background:#f5f0e5!important;color:#303A24!important;border-color:#c6a36b!important}
-.privilege{border-bottom-color:#e4dac8!important}
-.privilege-detail{color:#78837b!important}
-.visit-card{background:linear-gradient(135deg,#465137,#242a17)!important;color:#f5f0e5!important;border-color:#c6a36b!important;box-shadow:0 10px 24px #063b2e25!important}
-.visit-label{color:#e8d5ad!important}.visit-number{color:#e8c985!important}.visit-caption{color:#e9e4d7!important}
-.visit-progress{background:#f5f0e530!important}.visit-progress-fill{background:linear-gradient(90deg,#9d7b42,#f0d9a5,#c6a36b)!important}
-.visit-status{background:#eee5d3!important;color:#6b5a39!important}.visit-status.ready{background:#e5f0e7!important;color:#236144!important}
-.bottom-nav{background:linear-gradient(180deg,#465137,#242a17)!important;border:1px solid #c6a36b!important;border-bottom:0!important;box-shadow:0 -6px 22px #063b2e25!important}
-.nav-btn{color:#d8c49b!important}.nav-btn.active{background:linear-gradient(145deg,#c6a36b,#987640)!important;color:#303A24!important;border-color:#f0d9a5!important;box-shadow:inset 0 0 0 2px #9d7b42!important}
-.toast{background:#303A24!important;color:#fffaf0!important}
-.member-disabled-banner{background:#fff0e9!important;border-color:#d9a49a!important;color:#8d4037!important}
-.history-summary-card{background:linear-gradient(145deg,#fffdf8,#f3eadb)!important;border-color:#dfd2b8!important}
-.history-summary-card span{color:#78837b!important}.history-summary-card strong{color:#303A24!important}
-.history-group{background:#fffdf8!important;border-color:#e4dac8!important}
-.history-group-head{color:#303A24!important}.history-group-head small{color:#78837b!important}
-.member-info-card{background:linear-gradient(150deg,#fffdf8,#f3eadb)!important;border-color:#c6a36b!important;color:#303A24!important}
-.member-info-heading{border-bottom-color:#dfd2b8!important}
-.member-info-emblem{background:#303A24!important;color:#f5f0e5!important;border-color:#c6a36b!important}
-.member-info-kicker{color:#9a7845!important}.member-info-heading-title{color:#303A24!important}
-.member-info-cell{background:#ffffffb8!important;border-color:#e4dac8!important}
-.member-info-cell span,.member-info-stats span,.member-info-note{color:#78837b!important}
-.member-info-cell strong{color:#303A24!important}
-.member-info-stats>div{background:#303A24!important;color:#f5f0e5!important}
-.member-info-stats span{color:#d8c49b!important}.member-info-stats strong{color:#f0d9a5!important}
-.reward-image-frame,.coupon-image-frame{border-color:#c6a36b!important;background:linear-gradient(135deg,#ead5a7,#fff8e8 50%,#e5c987)!important;box-shadow:inset 0 0 0 4px #fff8e8,inset 0 0 0 5px #c6a36b!important}
-.reward{border-color:#c6a36b!important;background:linear-gradient(145deg,#fffdf8,#f5f0e5)!important}
-.reward h3{color:#303A24!important}.reward .cost{color:#9a7845!important}
-.reward-image-frame.no-image{color:#92733c!important}
-
-
-/* NICHA EMERALD + CHAMPAGNE GOLD 3D COLOR-ONLY FINISH */
-.member-card{
-  border-color:#e3c47b;
-  box-shadow:0 2px 0 #f6e2ad inset,0 0 0 1px #8f6a2d,0 12px 26px #041b14a8,0 4px 14px #c6a36b35;
-}
-.panel,.member-info-card,.history-summary-card,.history-group,.reward,.coupon-box,.visit-card,.privilege,.visit-reward{
-  box-shadow:0 2px 0 #fff9e9 inset,0 1px 0 #d7b96f,0 8px 18px #102b2018,0 3px 9px #c6a36b20;
-}
-.quick,.reward-image-frame,.coupon-image-frame,.member-info-emblem,.tier,.gold,.btn.gold,.nav-btn.active{
-  border-color:#e2c47d;
-  box-shadow:0 1px 0 #fff0c9 inset,0 -2px 0 #8f6a2d inset,0 5px 12px #071c1480,0 2px 8px #d5ad5a42;
-}
-.btn.gold,.gold{
-  background:linear-gradient(145deg,#fff0c7 0%,#dfbd70 24%,#b88a37 55%,#f1d797 78%,#c39a4b 100%);
-  color:#26372b;
-  text-shadow:0 1px 0 #fff8df;
-}
-.tier,.member-info-emblem{
-  background:linear-gradient(145deg,#f7e6b8,#c29b4e 52%,#f2d99c);
-  color:#24382c;
-}
-.quick:active,.btn.gold:active,.nav-btn.active{
-  transform:translateY(1px);
-  box-shadow:0 1px 0 #fff0c9 inset,0 -1px 0 #8f6a2d inset,0 2px 5px #071c1460;
-}
-
-/* NICHA EMERALD LUXE PALETTE — color styling only */
-:root{
-  --green:#465137;
-  --green2:#596448;
-  --gold:#c99b43;
-  --cream:#f4e8d3;
-  --ink:#24251f;
-  --muted:#776d5d;
-  --line:#d8b978;
-}
-body{background:#00291e!important;color:#f7ead2!important}
-.app{background:#003426!important}
-.top{
-  background:linear-gradient(135deg,#242a17 0%,#303A24 55%,#064a35 100%)!important;
-  color:#fff4dd!important;
-  box-shadow:inset 0 -1px 0 #d6ad5d
-}
-.brand-name,.status,.card-label,.visit-mini-label,.visit-label{color:#f1d18a!important}
-.brand-sub{color:#e5d2a7!important}
-.section-title{color:#e7c77d!important}
-.section-sub{color:#d2c4a5!important}
-.member-card,.visit-card{
-  background:linear-gradient(145deg,#064a35 0%,#003426 58%,#242a17 100%)!important;
-  color:#fff4dd!important;
-  border-color:#d7ad5b!important;
-  box-shadow:0 7px 18px #0008,inset 0 1px 0 #ffe4a0,inset 0 -2px 0 #6f4a19!important
-}
-.tier{
-  background:linear-gradient(180deg,#f5dfaa,#c99b43 55%,#8f6324)!important;
-  color:#33230b!important;border-color:#ffe3a0!important
-}
-.points-number,.visit-number,.visit-mini-number{color:#f4d58f!important}
-.points-caption,.visit-mini-caption,.progress-text,.visit-caption{color:#e9d9b7!important}
-.progress-line,.visit-progress{background:#ffffff35!important}
-.progress-fill,.visit-progress-fill{background:linear-gradient(90deg,#9a6b28,#ffe7a1,#bd8731)!important}
-.quick{
-  background:linear-gradient(145deg,#465137,#003426 58%,#242a17)!important;
-  border-color:#c99b43!important;color:#fff1d1!important;
-  box-shadow:0 5px 13px #0005,inset 0 1px 0 #f8d98c!important
-}
-.quick::before{background:linear-gradient(90deg,#8b5e20,#ffe8a5,#b47a2b)!important}
-.quick::after{border-color:#e8c77955!important}
-.quick .ico{
-  background:linear-gradient(145deg,#fff0c5,#d8ad55 60%,#966421)!important;
-  border-color:#ffe8a5!important;color:#173326!important;
-  box-shadow:0 3px 10px #0006,inset 0 1px 0 #fff6d8!important
-}
-.quick span:last-child{color:#f6dfaa!important}
-.panel,.reward,.visit-reward{
-  background:linear-gradient(145deg,#fff8ec,#f0dfc2)!important;
-  color:#302819!important;border-color:#d2a84f!important;
-  box-shadow:0 5px 14px #0004,inset 0 1px 0 #fff!important
-}
-.panel-title,.reward h3,.visit-reward h3,.coupon-box h3{color:#654316!important}
-.btn{
-  background:linear-gradient(180deg,#0a5a40,#303A24)!important;
-  color:#fff2d3!important;border:1px solid #c99b43!important;
-  box-shadow:0 3px 8px #0004,inset 0 1px 0 #ffffff35!important
-}
-.btn.gold{
-  background:linear-gradient(180deg,#ffe7a6,#c99b43 55%,#966521)!important;
-  color:#30210b!important;border-color:#ffe5a0!important
-}
-.back{color:#e9c778!important}
-.item{border-color:#ddc79f!important}
-.item-title,.visit-history-title{color:#302819!important}
-.item-meta,.visit-history-meta{color:#766b59!important}
-.item-points.plus,.plus{color:#17653c!important}
-.item-points.minus,.minus{color:#b52d26!important}
-.empty,.notice{color:#776d5d!important}
-.field label{color:#654e2b!important}
-.field input{
-  background:#fff8ec!important;color:#302819!important;
-  border-color:#d2b16e!important
-}
-.reward .cost,.visit-reward .visit-cost,.coupon-tag,.privilege-condition{color:#956b2e!important}
-.coupon-box{
-  background:linear-gradient(145deg,#fff8ec,#f1dfc0)!important;
-  border-color:#c99b43!important;color:#302819!important;
-  box-shadow:0 4px 12px #0003,inset 0 1px 0 #fff!important
-}
-.coupon-image-frame{
-  border-color:#c99b43!important;
-  background:linear-gradient(135deg,#d5a64f,#fff0c7 50%,#bd8731)!important;
-  box-shadow:inset 0 0 0 4px #fff8e8,inset 0 0 0 5px #c99b43,0 3px 9px #0003!important
-}
-.coupon-nav-btn{
-  background:linear-gradient(180deg,#fff0c8,#d4a64e)!important;
-  color:#55390f!important;border-color:#c99b43!important
-}
-.privilege{border-color:#ddc79f!important}
-.privilege-icon{color:#a8792e!important}
-.privilege-name{color:#654316!important}
-.privilege-detail{color:#776d5d!important}
-.visit-status{background:#f0dfc2!important;color:#6d5126!important}
-.visit-status.ready{background:#e4efdf!important;color:#23613a!important}
-.bottom-nav{
-  background:linear-gradient(135deg,#242a17,#303A24 60%,#00291e)!important;
-  border-color:#c99b43!important;
-  box-shadow:0 -5px 18px #0005,inset 0 1px 0 #f5d58d!important
-}
-.nav-btn{
-  background:transparent!important;color:#e7c77d!important
-}
-.nav-btn.active{color:#ffe7a2!important}
-
-
-
-/* NICHA ornamental emerald pattern — CSS only, no behavior changes */
-body{
-  background-color:#f5f0e5;
-  background-image:
-    radial-gradient(ellipse at 8% 4%,rgba(201,169,110,.16) 0,transparent 27%),
-    radial-gradient(ellipse at 96% 35%,rgba(18,61,50,.08) 0,transparent 30%),
-    repeating-linear-gradient(135deg,rgba(201,169,110,.035) 0 1px,transparent 1px 13px;
-}
-.top{
-  position:relative;
-  overflow:hidden;
-  background-color:#0b3026;
-  background-image:
-    radial-gradient(ellipse at 100% 0%,rgba(201,169,110,.18),transparent 38%),
-    radial-gradient(ellipse at 0% 100%,rgba(37,103,78,.35),transparent 48%),
-    repeating-linear-gradient(132deg,transparent 0 18px,rgba(222,192,131,.045) 18px 19px,transparent 19px 34px),
-    linear-gradient(135deg,#08291f 0%,#303A24 52%,#0a2b22 100%);
-}
-.top::before{
-  content:"";
-  position:absolute;
-  width:230px;height:230px;
-  right:-105px;top:-120px;
-  border:1px solid rgba(224,190,119,.35);
-  border-radius:50%;
-  box-shadow:0 0 0 12px rgba(224,190,119,.035),0 0 0 28px rgba(224,190,119,.025);
-  pointer-events:none;
-}
-.member-card{
-  position:relative;
-  overflow:hidden;
-  background-color:#0b3026;
-  background-image:
-    radial-gradient(ellipse at 100% 0%,rgba(201,169,110,.19),transparent 36%),
-    radial-gradient(ellipse at 0% 100%,rgba(45,111,82,.30),transparent 45%),
-    repeating-linear-gradient(145deg,transparent 0 23px,rgba(226,196,136,.035) 23px 24px,transparent 24px 42px),
-    linear-gradient(135deg,#465137,#09291f);
-  border-color:#d4b16d;
-  box-shadow:0 12px 26px rgba(10,42,32,.20),inset 0 1px 0 rgba(255,235,188,.38),inset 0 -1px 0 rgba(124,82,27,.35);
-}
-.member-card::before{
-  content:"";
-  position:absolute;
-  width:155px;height:155px;
-  right:-75px;bottom:-85px;
-  border:1px solid rgba(226,196,136,.30);
-  border-radius:50%;
-  box-shadow:0 0 0 10px rgba(226,196,136,.035),0 0 0 23px rgba(226,196,136,.025);
-  pointer-events:none;
-}
-.panel{
-  background-color:#fffdf8;
-  background-image:
-    radial-gradient(ellipse at 100% 0%,rgba(201,169,110,.10),transparent 32%),
-    repeating-linear-gradient(135deg,rgba(201,169,110,.025) 0 1px,transparent 1px 12px);
-  border-color:#dfc99d;
-  box-shadow:0 5px 15px rgba(38,53,47,.06),inset 0 1px 0 rgba(255,255,255,.95);
-}
-.quick{
-  background-image:
-    radial-gradient(ellipse at 100% 0%,rgba(201,169,110,.22),transparent 42%),
-    repeating-linear-gradient(135deg,transparent 0 17px,rgba(226,196,136,.055) 17px 18px,transparent 18px 31px),
-    linear-gradient(145deg,#465137,#0a2d23);
-  box-shadow:0 6px 14px rgba(18,61,50,.18),inset 0 1px 0 rgba(255,235,188,.25);
-}
-.quick::after{
-  width:116px;height:116px;
-  right:-48px;bottom:-58px;
-  border-color:rgba(216,189,128,.38);
-  box-shadow:0 0 0 9px rgba(216,189,128,.035);
-}
-.item{
-  background-image:linear-gradient(90deg,rgba(201,169,110,.045),transparent 75%);
-}
-
 </style>
 </head>
 
