@@ -1368,18 +1368,13 @@ function jsonp(action,params={}){
   });
 }
 
-/* NICHA CUSTOMER ACTIVITY TRACKER — opt-in, records navigation only */
+/* NICHA CUSTOMER ACTIVITY TRACKER — automatic, records navigation only */
 function nichaStartActivityTracking_(){
   try{
     if(!window.liff || !liff.getIDToken) return;
-    const consentKey='nicha_activity_consent_v1';
-    let consent=localStorage.getItem(consentKey);
-    if(consent===null){
-      consent=window.confirm('NICHA ขออนุญาตบันทึกเฉพาะหน้าที่สมาชิกเปิดและกิจกรรมการใช้งาน เพื่อให้พนักงานช่วยดูแลได้ดีขึ้น โดยไม่บันทึกข้อความที่พิมพ์หรือข้อมูลส่วนตัวในแบบฟอร์ม ต้องการอนุญาตหรือไม่?')?'yes':'no';
-      localStorage.setItem(consentKey,consent);
-    }
-    if(consent!=='yes') return;
 
+    // เริ่มบันทึกกิจกรรมอัตโนมัติเมื่อสมาชิกเปิดหน้าเว็บ
+    // บันทึกเฉพาะหน้า/กิจกรรม ไม่บันทึกข้อความที่พิมพ์ รหัสผ่าน หรือข้อมูลในแบบฟอร์ม
     const sessionId='nicha_'+Date.now()+'_'+Math.random().toString(36).slice(2,10);
     let lastSent=0;
     async function sendActivity(eventType){
