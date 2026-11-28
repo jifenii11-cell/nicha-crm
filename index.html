@@ -850,6 +850,54 @@ body{background:radial-gradient(ellipse at 50% 0%,#573500 0,#261602 42%,#100900 
 .panel{background:linear-gradient(145deg,#3a2508,#1b1003)!important;border:1px solid #c18a2b!important;border-radius:18px!important;color:#f8e7b9!important;box-shadow:inset 0 0 0 2px #6c450d,0 7px 16px #0007!important}.item{border-bottom-color:#9d742c!important}.item-title,.field label{color:#f5d98e!important}.item-meta,.empty{color:#d0b879!important}.item-points{color:#f4d580!important}.btn{background:linear-gradient(145deg,#eac45e,#8b570b)!important;color:#241400!important;border:1px solid #ffe5a0!important;box-shadow:inset 0 1px 2px #fff8d7,0 4px 8px #0007!important}.btn.gold{background:linear-gradient(145deg,#fff0b5,#bd8423)!important;color:#281700!important}.back{color:#f1cd72!important}.field input{background:#1b1003!important;color:#ffedc4!important;border:1px solid #b98528!important}.nav-btn{color:#d9bd77!important}.nav-btn.active{background:linear-gradient(145deg,#8b570b,#291803)!important;color:#ffe7a1!important;border:1px solid #e9bd55!important;box-shadow:inset 0 0 0 2px #6f450b,0 3px 10px #0008!important}.toast{background:#5b3707!important;color:#ffedc4!important}.member-disabled-banner{background:#321a06!important;border-color:#c88735!important;color:#ffdfb4!important}
 @media(max-width:380px){.member-card{padding:18px!important}.quick-grid{gap:7px!important}}
 
+
+/* NICHA REWARD IMAGE CARD — static image presentation only */
+.reward{
+  position:relative;
+  overflow:hidden;
+  border:1px solid #d8bd7c!important;
+  border-radius:20px!important;
+  padding:14px!important;
+  background:linear-gradient(145deg,#fffaf0 0%,#fff2d7 58%,#f7e5bd 100%)!important;
+  box-shadow:0 8px 22px #7a51151a,inset 0 0 0 3px #fff8e8;
+}
+.reward-image-frame{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  aspect-ratio:4/3;
+  overflow:hidden;
+  border:1px solid #d7b96f;
+  border-radius:15px;
+  margin:0 0 14px;
+  background:
+    radial-gradient(ellipse at 50% 0%,#fff9e8 0%,transparent 60%),
+    linear-gradient(135deg,#ead5a4,#fff5df 50%,#e5c987);
+  box-shadow:inset 0 0 0 4px #fff7e5,inset 0 0 0 5px #d6b76f;
+}
+.reward-image{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  padding:8px;
+  border-radius:13px;
+}
+.reward-image-frame.no-image{
+  color:#92733c;
+  font-family:Georgia,serif;
+  font-size:18px;
+  letter-spacing:3px;
+  font-weight:600;
+  text-shadow:0 1px #fff8e9;
+}
+.reward h3{font-size:15px!important;line-height:1.5;margin:0 0 7px!important;color:#65400d!important}
+.reward .cost{font-size:13px!important;font-weight:700;color:#9b701f!important;margin-bottom:13px!important}
+.reward .btn.full{border-radius:12px;box-shadow:0 5px 12px #7b4e1025}
+@media(max-width:360px){.reward{padding:11px!important}.reward-image-frame{border-radius:12px}}
+
 </style>
 </head>
 
@@ -1628,7 +1676,40 @@ async function registerMember(){
   }
 }
 
-/* POINT REWARDS */
+/* POINT REWARDS — display uploaded Google Drive images reliably */
+function getRewardImageCandidates(rawUrl){
+  const raw=String(rawUrl||'').trim();
+  if(!raw)return [];
+  if(/^data:image\//i.test(raw))return [raw];
+
+  let fileId='';
+  try{
+    const parsed=new URL(raw,window.location.href);
+    fileId=parsed.searchParams.get('id')||'';
+    if(!fileId){
+      const match=parsed.pathname.match(/\/file\/d\/([a-zA-Z0-9_-]+)/)||
+                 parsed.pathname.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      if(match)fileId=match[1];
+    }
+  }catch(e){}
+
+  // Drive file ID only: use thumbnail as the first source for <img>.
+  if(!fileId){
+    const match=raw.match(/[?&]id=([a-zA-Z0-9_-]+)/)||
+               raw.match(/\/d\/([a-zA-Z0-9_-]+)/);
+    if(match)fileId=match[1];
+  }
+  if(fileId){
+    const id=encodeURIComponent(fileId);
+    return [
+      'https://drive.google.com/thumbnail?id='+id+'&sz=w1200',
+      'https://drive.google.com/uc?export=view&id='+id,
+      'https://drive.google.com/uc?export=download&id='+id
+    ];
+  }
+  return [raw];
+}
+
 async function loadRewards(){
   if(!checkMemberActive())return;
 
@@ -1659,13 +1740,36 @@ async function loadRewards(){
       const el=document.createElement('div');
       el.className='reward';
 
+      const imageFrame=document.createElement('div');
+      imageFrame.className='reward-image-frame';
+
       if(r.imageUrl){
         const image=document.createElement('img');
-        image.src=r.imageUrl; image.alt=r.name||r.rewardName||'รูปของรางวัล';
+        image.className='reward-image';
+        image.alt=r.name||r.rewardName||'รูปของรางวัล NICHA';
         image.loading='lazy';
-        image.style.cssText='display:block;width:100%;max-height:190px;object-fit:cover;border-radius:12px;margin:0 0 12px';
-        el.appendChild(image);
+        image.referrerPolicy='no-referrer';
+
+        const imageCandidates=getRewardImageCandidates(r.imageUrl);
+        let imageCandidateIndex=0;
+        image.onerror=function(){
+          imageCandidateIndex++;
+          if(imageCandidateIndex<imageCandidates.length){
+            image.src=imageCandidates[imageCandidateIndex];
+            return;
+          }
+          image.style.display='none';
+          imageFrame.classList.add('no-image');
+          imageFrame.textContent='NICHA REWARD';
+        };
+        imageFrame.appendChild(image);
+        image.src=imageCandidates[0]||String(r.imageUrl||'');
+      }else{
+        imageFrame.classList.add('no-image');
+        imageFrame.textContent='NICHA REWARD';
       }
+      el.appendChild(imageFrame);
+
       const title=document.createElement('h3');
       title.textContent=r.name||r.rewardName||'ของรางวัล';
 
