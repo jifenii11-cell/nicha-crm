@@ -303,6 +303,16 @@ th{
     <textarea id="terms" placeholder="เช่น ใช้ได้กับทุกคอร์ส ไม่สามารถใช้ร่วมกับโปรโมชั่นอื่น"></textarea>
   </div>
 
+  <div class="field">
+    <label>รูปภาพคูปอง (ไม่บังคับ · JPG / PNG / WEBP / GIF · ไม่เกิน 5 MB)</label>
+    <input id="couponImageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+    <div id="couponImagePreviewWrap" class="hidden" style="margin-top:12px;padding:10px;border:1px solid var(--border);border-radius:12px;background:#fbfaf6">
+      <img id="couponImagePreview" alt="ตัวอย่างรูปคูปอง" style="display:block;max-width:100%;max-height:240px;object-fit:contain;margin:auto;border-radius:8px">
+      <button type="button" class="btn btn-light btn-small" style="margin-top:10px" onclick="removeCouponImage()">นำรูปออก</button>
+    </div>
+    <div id="couponImageStatus" class="status"></div>
+  </div>
+
   <div class="btn-row">
     <button class="btn btn-gold" id="saveBtn" onclick="saveCoupon()">บันทึกคูปอง</button>
     <button class="btn btn-light hidden" id="cancelEditBtn" onclick="resetForm()">ยกเลิกการแก้ไข</button>
@@ -354,6 +364,8 @@ let selectedMember=null;
 let foundMembers=[];
 let coupons=[];
 let editingCouponId=null;
+let couponImageUrl='';
+let couponImageChanged=false;
 
 function backToCenter(){
   if(window.parent && window.parent!==window && typeof window.parent.backToMenu==='function'){
@@ -491,6 +503,62 @@ function selectMember(i){
   showStatus('searchStatus','เลือกสมาชิกเรียบร้อยแล้ว','success');
 }
 
+function readFileAsDataUrl(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(String(reader.result||''));
+    reader.onerror=()=>reject(new Error('อ่านไฟล์รูปภาพไม่สำเร็จ'));
+    reader.readAsDataURL(file);
+  });
+}
+
+function showCouponImage(url){
+  const wrap=document.getElementById('couponImagePreviewWrap');
+  const image=document.getElementById('couponImagePreview');
+  if(url){
+    image.src=url;
+    image.onerror=()=>{image.onerror=null;showStatus('couponImageStatus','ไม่สามารถแสดงตัวอย่างรูปได้','error');};
+    wrap.classList.remove('hidden');
+  }else{
+    image.removeAttribute('src');
+    image.onerror=null;
+    wrap.classList.add('hidden');
+  }
+}
+
+function removeCouponImage(){
+  couponImageUrl='';
+  couponImageChanged=true;
+  document.getElementById('couponImageFile').value='';
+  showCouponImage('');
+  showStatus('couponImageStatus','จะบันทึกคูปองโดยไม่มีรูป','info');
+}
+
+async function uploadSelectedCouponImage(){
+  const input=document.getElementById('couponImageFile');
+  const file=input.files&&input.files[0];
+  if(!file)return couponImageUrl;
+
+  if(!/^image\/(jpeg|png|webp|gif)$/i.test(file.type)){
+    throw new Error('รองรับรูป JPG, PNG, WEBP หรือ GIF เท่านั้น');
+  }
+  if(file.size>5*1024*1024)throw new Error('รูปภาพต้องมีขนาดไม่เกิน 5 MB');
+
+  showStatus('couponImageStatus','กำลังเตรียมและอัปโหลดรูปคูปอง...');
+  const dataUrl=await readFileAsDataUrl(file);
+  const result=await api('uploadCouponImage',{
+    pin:staffPin,
+    fileName:file.name,
+    dataUrl
+  });
+
+  couponImageUrl=String(result.imageUrl||'');
+  if(!couponImageUrl)throw new Error('อัปโหลดสำเร็จแต่ไม่พบ URL รูปภาพ');
+  showCouponImage(couponImageUrl);
+  showStatus('couponImageStatus','อัปโหลดรูปคูปองสำเร็จ','success');
+  return couponImageUrl;
+}
+
 function validateForm(){
   if(!selectedMember?.lineUserId) throw new Error('กรุณาค้นหาและเลือกสมาชิกก่อน');
 
@@ -517,6 +585,7 @@ function validateForm(){
     startDate:start,
     expiryDate:expiry,
     condition:document.getElementById('terms').value.trim(),
+    imageUrl:couponImageUrl,
     pin:staffPin
   };
 }
@@ -527,6 +596,12 @@ async function saveCoupon(){
   try{
     const p=validateForm();
     b.disabled=true;
+    const imageInput=document.getElementById('couponImageFile');
+    if(imageInput.files&&imageInput.files[0]){
+      p.imageUrl=await uploadSelectedCouponImage();
+    }else{
+      p.imageUrl=couponImageUrl;
+    }
     b.textContent='กำลังบันทึก...';
 
     if(editingCouponId){
@@ -695,6 +770,11 @@ function editCoupon(id){
   document.getElementById('startDate').value=normalizeDate(c.startDate||c['วันเริ่มต้น']);
   document.getElementById('expiryDate').value=normalizeDate(c.expiryDate||c['วันหมดอายุ']);
   document.getElementById('terms').value=c.condition||c['เงื่อนไข']||'';
+  couponImageUrl=String(c.imageUrl||c.imageURL||c['รูปภาพคูปอง']||'');
+  couponImageChanged=false;
+  document.getElementById('couponImageFile').value='';
+  showCouponImage(couponImageUrl);
+  showStatus('couponImageStatus',couponImageUrl?'รูปคูปองเดิม':'ยังไม่ได้เลือกรูป','info');
 
   document.getElementById('formTitle').textContent='แก้ไขคูปอง';
   document.getElementById('saveBtn').textContent='บันทึกการแก้ไข';
@@ -792,6 +872,12 @@ function resetForm(){
   document.getElementById('startDate').value='';
   document.getElementById('expiryDate').value='';
   document.getElementById('terms').value='';
+  document.getElementById('couponImageFile').value='';
+  couponImageUrl='';
+  couponImageChanged=false;
+  showCouponImage('');
+  document.getElementById('couponImageStatus').className='status';
+  document.getElementById('couponImageStatus').textContent='';
 
   document.getElementById('formTitle').textContent='สร้างคูปองให้สมาชิก';
   document.getElementById('saveBtn').textContent='บันทึกคูปอง';
@@ -815,6 +901,22 @@ function formatDate(v){
 
   return d.toLocaleDateString('th-TH');
 }
+
+document.getElementById('couponImageFile').addEventListener('change',async e=>{
+  const file=e.target.files&&e.target.files[0];
+  if(!file)return;
+  if(!/^image\/(jpeg|png|webp|gif)$/i.test(file.type)||file.size>5*1024*1024){
+    e.target.value='';
+    showStatus('couponImageStatus','เลือกไฟล์รูป JPG, PNG, WEBP หรือ GIF ขนาดไม่เกิน 5 MB','error');
+    return;
+  }
+  try{
+    const localUrl=await readFileAsDataUrl(file);
+    showCouponImage(localUrl);
+    showStatus('couponImageStatus','เลือกรูปแล้ว ระบบจะอัปโหลดเมื่อกดบันทึก','info');
+    couponImageChanged=true;
+  }catch(err){showStatus('couponImageStatus',err.message,'error');}
+});
 
 document.getElementById('phone').addEventListener('keydown',e=>{
   if(e.key==='Enter') searchMember();
