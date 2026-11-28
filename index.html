@@ -916,6 +916,33 @@ body{background:radial-gradient(ellipse at 50% 0%,#573500 0,#261602 42%,#100900 
 .reward .btn.full{border-radius:12px;box-shadow:0 5px 12px #7b4e1025}
 @media(max-width:360px){.reward{padding:11px!important}.reward-image-frame{border-radius:12px}}
 
+
+/* NICHA INDEX: clearer point history + detailed member profile */
+.history-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+.history-summary-card{padding:13px;border:1px solid #d9c69d;border-radius:14px;background:linear-gradient(145deg,#fffdf7,#f3ead8)}
+.history-summary-card span{display:block;font-size:11px;color:#817456;margin-bottom:6px}
+.history-summary-card strong{font-size:20px;color:#526047;font-weight:700}
+.history-group{margin:13px 0 0;padding:12px;border:1px solid #e7dcc5;border-radius:14px;background:#fffdf8}
+.history-group-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;font-size:13px;font-weight:700;color:#4d5b43}
+.history-group-head small{font-size:11px;font-weight:500;color:#8b8068}
+.history-group .item{padding:11px 0}
+.history-group .item-title{line-height:1.5}
+.history-group .item-meta{line-height:1.5}
+.member-info-card{padding:17px;border:1px solid #c9ad72;border-radius:20px;background:linear-gradient(150deg,#fffdf7,#f3ead8);box-shadow:0 8px 20px #47391b12;color:#3d4936}
+.member-info-heading{display:flex;align-items:center;gap:12px;padding-bottom:15px;margin-bottom:14px;border-bottom:1px solid #dfd1b3}
+.member-info-emblem{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid #c5a45e;background:#687054;color:#f8edcf;font-family:Georgia,serif;font-size:22px}
+.member-info-kicker{font-size:10px;letter-spacing:1.5px;color:#9a7b3f}
+.member-info-heading-title{font-size:17px;font-weight:700;color:#4b5740;margin-top:3px}
+.member-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.member-info-cell{min-width:0;padding:11px;border-radius:12px;background:#ffffffa8;border:1px solid #e9dfca}
+.member-info-cell span,.member-info-stats span{display:block;font-size:11px;color:#8b806b;margin-bottom:6px}
+.member-info-cell strong{display:block;font-size:13px;line-height:1.5;overflow-wrap:anywhere;color:#394638;font-weight:600}
+.member-info-stats{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+.member-info-stats>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-radius:12px;background:#687054;color:#f8edcf}
+.member-info-stats span{color:#e5d8b9;margin:0}
+.member-info-stats strong{font-size:14px;color:#fff0c9;text-align:right}
+.member-info-note{font-size:11px;line-height:1.7;color:#8b806b;margin:14px 2px 0}
+@media(max-width:360px){.member-info-grid{grid-template-columns:1fr}.history-summary-card strong{font-size:18px}}
 </style>
 </head>
 
@@ -1114,12 +1141,25 @@ body{background:radial-gradient(ellipse at 50% 0%,#573500 0,#261602 42%,#100900 
   <div class="section-title">ข้อมูลสมาชิก</div>
   <p class="section-sub">ข้อมูลบัญชีสมาชิก NICHA ของคุณ</p>
 
-  <div class="panel">
-    <div class="field"><label>ชื่อสมาชิก</label><input id="infoName" readonly></div>
-    <div class="field"><label>เบอร์โทรศัพท์</label><input id="infoPhone" readonly></div>
-    <div class="field"><label>ระดับสมาชิก</label><input id="infoTier" readonly></div>
-    <div class="field"><label>คะแนนคงเหลือ</label><input id="infoPoints" readonly></div>
-    <p class="notice">หากต้องการแก้ไขชื่อหรือเบอร์โทร กรุณาติดต่อพนักงานที่ร้าน</p>
+  <div class="member-info-card">
+    <div class="member-info-heading">
+      <div class="member-info-emblem">N</div>
+      <div><div class="member-info-kicker">NICHA MEMBER PROFILE</div><div class="member-info-heading-title">ข้อมูลบัญชีของคุณ</div></div>
+    </div>
+    <div class="member-info-grid">
+      <div class="member-info-cell"><span>ชื่อสมาชิก</span><strong id="infoName">—</strong></div>
+      <div class="member-info-cell"><span>เบอร์โทรศัพท์</span><strong id="infoPhone">—</strong></div>
+      <div class="member-info-cell"><span>รหัสสมาชิก</span><strong id="infoMemberCode">—</strong></div>
+      <div class="member-info-cell"><span>วันที่สมัครสมาชิก</span><strong id="infoJoinDate">—</strong></div>
+      <div class="member-info-cell"><span>ระดับสมาชิก</span><strong id="infoTier">กำลังตรวจสอบ</strong></div>
+      <div class="member-info-cell"><span>สถานะบัญชี</span><strong id="infoStatus">—</strong></div>
+    </div>
+    <div class="member-info-stats">
+      <div><span>คะแนนคงเหลือ</span><strong id="infoPoints">0 คะแนน</strong></div>
+      <div><span>ยอดใช้จ่ายสะสม</span><strong id="infoLifetimeSpend">กำลังโหลด</strong></div>
+      <div><span>จำนวนครั้งสะสม</span><strong id="infoVisitCount">กำลังโหลด</strong></div>
+    </div>
+    <p class="member-info-note">ข้อมูลสมาชิกนี้แสดงจากบัญชีที่เชื่อมกับ LINE หากต้องการแก้ไขชื่อหรือเบอร์โทร กรุณาติดต่อพนักงานที่ร้าน</p>
   </div>
 </section>
 
@@ -1604,10 +1644,14 @@ async function loadMemberVisitCount(){
 
     memberVisitCount=count;
     display.textContent=money(count)+'/50';
+    const infoVisits=document.getElementById('infoVisitCount');
+    if(infoVisits)infoVisits.textContent=money(count)+' ครั้ง';
 
   }catch(e){
     memberVisitCount=null;
     display.textContent='—/50';
+    const infoVisits=document.getElementById('infoVisitCount');
+    if(infoVisits)infoVisits.textContent='ไม่สามารถโหลดได้';
     console.error('โหลดจำนวนครั้งสะสมไม่สำเร็จ:',e);
   }
 }
@@ -1634,19 +1678,36 @@ function renderMember(){
 function renderMemberInfo(){
   if(!member)return;
 
-  document.getElementById('infoName').value=
-    member.name||member.memberName||'';
+  document.getElementById('infoName').textContent=
+    member.name||member.memberName||'ไม่ระบุ';
 
-  document.getElementById('infoPhone').value=
-    member.phone||'';
+  document.getElementById('infoPhone').textContent=
+    member.phone||'ไม่ระบุ';
 
   const info=tierInfo();
 
-  document.getElementById('infoTier').value=
+  document.getElementById('infoTier').textContent=
     info.verified?info.tier.name:'กำลังตรวจสอบยอดใช้จ่าย';
 
-  document.getElementById('infoPoints').value=
+  document.getElementById('infoPoints').textContent=
     money(member.points||0)+' คะแนน';
+
+  const code=member.memberId||member.memberCode||member.code||member.id||'';
+  const joinDate=member.joinDate||member.createdAt||member.registeredAt||member.dateCreated||'';
+  const status=member.status||member.memberStatus||member.member_status||member['สถานะสมาชิก']||member['สถานะ']||'';
+  const codeEl=document.getElementById('infoMemberCode');
+  const joinEl=document.getElementById('infoJoinDate');
+  const statusEl=document.getElementById('infoStatus');
+  const spendEl=document.getElementById('infoLifetimeSpend');
+  const visitsEl=document.getElementById('infoVisitCount');
+  if(codeEl)codeEl.textContent=code?String(code):'ไม่ระบุ';
+  if(joinEl)joinEl.textContent=joinDate?formatDate(joinDate):'ไม่ระบุ';
+  if(statusEl)statusEl.textContent=status?String(status):'สมาชิก';
+  if(spendEl){
+    const infoSpend=tierInfo();
+    spendEl.textContent=infoSpend.verified?'฿'+money(infoSpend.spend):'กำลังตรวจสอบ';
+  }
+  if(visitsEl)visitsEl.textContent=memberVisitCount===null||memberVisitCount===undefined?'กำลังโหลด':money(memberVisitCount)+' ครั้ง';
 
   const privilegeTier=document.getElementById('privilegeTier');
 
@@ -2136,32 +2197,56 @@ function renderTransactions(list){
     return;
   }
 
-  [...list].reverse().forEach(t=>{
-    const earned=Number(t.earned||0);
-    const deducted=Number(t.deducted||0);
+  const ordered=[...list].reverse();
+  const earnedItems=ordered.filter(t=>Number(t.earned||0)>0);
+  const usedItems=ordered.filter(t=>Number(t.deducted||0)>0);
+  const otherItems=ordered.filter(t=>Number(t.earned||0)<=0&&Number(t.deducted||0)<=0);
+  const earnedTotal=earnedItems.reduce((sum,t)=>sum+Number(t.earned||0),0);
+  const usedTotal=usedItems.reduce((sum,t)=>sum+Number(t.deducted||0),0);
 
-    const row=document.createElement('div');
-    row.className='item';
+  const summary=document.createElement('div');
+  summary.className='history-summary';
+  summary.innerHTML='<div class="history-summary-card"><span>แต้มที่ได้รับทั้งหมด</span><strong>+'+money(earnedTotal)+'</strong></div><div class="history-summary-card"><span>แต้มที่ใช้ทั้งหมด</span><strong>−'+money(usedTotal)+'</strong></div>';
+  box.appendChild(summary);
 
-    const left=document.createElement('div');
+  function addGroup(title,items,kind){
+    if(!items.length)return;
+    const group=document.createElement('div');
+    group.className='history-group';
+    const head=document.createElement('div');
+    head.className='history-group-head';
+    const label=document.createElement('span');
+    label.textContent=title;
+    const count=document.createElement('small');
+    count.textContent=items.length+' รายการ';
+    head.append(label,count);
+    group.appendChild(head);
 
-    const title=document.createElement('div');
-    title.className='item-title';
-    title.textContent=t.description||t.item||'รายการคะแนน';
+    items.forEach(t=>{
+      const earned=Number(t.earned||0);
+      const deducted=Number(t.deducted||0);
+      const row=document.createElement('div');
+      row.className='item';
+      const left=document.createElement('div');
+      const name=document.createElement('div');
+      name.className='item-title';
+      name.textContent=t.description||t.item||'รายการคะแนน';
+      const meta=document.createElement('div');
+      meta.className='item-meta';
+      meta.textContent=formatDate(t.date);
+      left.append(name,meta);
+      const right=document.createElement('div');
+      right.className='item-points '+(earned>0?'plus':deducted>0?'minus':'');
+      right.textContent=earned>0?'+'+money(earned):deducted>0?'−'+money(deducted):'0';
+      row.append(left,right);
+      group.appendChild(row);
+    });
+    box.appendChild(group);
+  }
 
-    const meta=document.createElement('div');
-    meta.className='item-meta';
-    meta.textContent=formatDate(t.date);
-
-    left.append(title,meta);
-
-    const right=document.createElement('div');
-    right.className='item-points '+(earned>0?'plus':'minus');
-    right.textContent=earned>0?'+'+earned:deducted>0?'-'+deducted:'0';
-
-    row.append(left,right);
-    box.appendChild(row);
-  });
+  addGroup('แต้มที่ได้รับ',earnedItems,'earned');
+  addGroup('แต้มที่ใช้ / หักออก',usedItems,'used');
+  addGroup('รายการอื่น ๆ',otherItems,'other');
 }
 
 function renderRedemptions(list){
