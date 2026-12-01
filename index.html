@@ -3375,17 +3375,56 @@ function formatDateTime(value){
 
 /* MEMBER COURSES & PERSONALIZED PROMOTIONS — separate read-only member display */
 function offerText(value){return String(value||'').trim();}
+function getMemberOfferImageCandidates(rawUrl){
+  const raw=String(rawUrl||'').trim();
+  if(!raw)return [];
+  if(/^data:image\//i.test(raw))return [raw];
+  let fileId='';
+  try{
+    const parsed=new URL(raw,window.location.href);
+    fileId=parsed.searchParams.get('id')||'';
+    if(!fileId){
+      const match=parsed.pathname.match(/\/file\/d\/([a-zA-Z0-9_-]+)/)||
+                 parsed.pathname.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      if(match)fileId=match[1];
+    }
+  }catch(e){}
+  if(!fileId){
+    const match=raw.match(/[?&]id=([a-zA-Z0-9_-]+)/)||raw.match(/\/d\/([a-zA-Z0-9_-]+)/);
+    if(match)fileId=match[1];
+  }
+  if(fileId){
+    const id=encodeURIComponent(fileId);
+    return [
+      'https://drive.google.com/thumbnail?id='+id+'&sz=w1200',
+      'https://drive.google.com/uc?export=view&id='+id,
+      'https://drive.google.com/uc?export=download&id='+id
+    ];
+  }
+  return [raw];
+}
 function renderMemberOfferCards(items,box,emptyText,type){
   box.innerHTML='';
   if(!items.length){box.innerHTML='<div class="empty">'+emptyText+'</div>';return;}
   items.forEach(item=>{
     const card=document.createElement('div');card.className='panel offer-card';
     card.style.marginBottom='12px';
-    if(item.image){
-      const img=document.createElement('img');img.src=item.image;img.alt=item.title||'';
-      img.loading='lazy';img.style.width='100%';img.style.maxHeight='220px';
-      img.style.objectFit='contain';img.style.aspectRatio='16 / 9';img.style.background='#f3eee3';img.style.borderRadius='14px';img.style.marginBottom='12px';
-      img.onerror=()=>img.remove();card.appendChild(img);
+    const offerImage=String(item.image||item.imageUrl||item.imageURL||item.photoUrl||item.photo||'').trim();
+    if(offerImage){
+      const frame=document.createElement('div');
+      frame.style.width='100%';frame.style.aspectRatio='16 / 9';frame.style.maxHeight='220px';
+      frame.style.display='flex';frame.style.alignItems='center';frame.style.justifyContent='center';
+      frame.style.overflow='hidden';frame.style.background='#f3eee3';frame.style.borderRadius='14px';frame.style.marginBottom='12px';
+      const img=document.createElement('img');img.alt=item.title||'';img.loading='lazy';img.referrerPolicy='no-referrer';
+      img.style.width='100%';img.style.height='100%';img.style.objectFit='contain';img.style.objectPosition='center';
+      const candidates=getMemberOfferImageCandidates(offerImage);
+      let candidateIndex=0;
+      img.onerror=function(){
+        candidateIndex++;
+        if(candidateIndex<candidates.length){img.src=candidates[candidateIndex];return;}
+        frame.remove();
+      };
+      frame.appendChild(img);card.appendChild(frame);img.src=candidates[0]||offerImage;
     }
     const title=document.createElement('div');title.className='panel-title';title.textContent=item.title||'NICHA';card.appendChild(title);
     if(item.description){const d=document.createElement('p');d.className='notice';d.textContent=item.description;card.appendChild(d);}
