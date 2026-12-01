@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#303625">
+<meta name="theme-color" content="#252b18">
 <title>NICHA CRM | สมาชิก</title>
 <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 
@@ -1006,6 +1006,255 @@ body{background:linear-gradient(180deg,#20251b 0,#343a28 31%,#f7f5f1 31.1%,#f7f5
 .member-info-stats>div{background:#4a5037!important;color:#f8edcf!important}
 @media(max-width:380px){.member-card{padding:18px!important}.quick-grid{gap:7px!important}.quick{min-height:105px!important}}
 
+
+/* ===== NICHA CAM MEMBER HOME — REFERENCE DESIGN ===== */
+:root{
+  --olive-950:#171b10;
+  --olive-900:#252b18;
+  --olive-800:#343b22;
+  --olive-700:#454d2d;
+  --olive-600:#626b43;
+  --champagne:#d8b765;
+  --champagne-light:#f0d99a;
+  --cream:#f8f5ef;
+  --cream-2:#fffdfa;
+  --ink:#303323;
+  --muted:#777765;
+  --line:#e7e0d4;
+}
+html,body{background:var(--cream)!important;color:var(--ink)!important}
+body{
+  background:linear-gradient(180deg,#1b2014 0,#272d1b 335px,#f8f5ef 335px,#f8f5ef 100%)!important;
+  font-family:"Noto Sans Thai",Arial,sans-serif!important;
+}
+.app{
+  max-width:520px!important;
+  min-height:100vh;
+  background:transparent!important;
+  box-shadow:none!important;
+  padding-bottom:108px!important;
+  overflow:hidden;
+}
+.top{
+  position:relative!important;
+  min-height:178px;
+  padding:26px 20px 78px!important;
+  margin:0!important;
+  overflow:visible!important;
+  text-align:center!important;
+  border:0!important;
+  border-radius:0 0 30px 30px!important;
+  background:
+    radial-gradient(ellipse at 50% 5%,#41482a 0,#2a301d 45%,#171b10 100%)!important;
+  box-shadow:none!important;
+}
+.top:before,.top:after{content:none!important}
+.top-tools{
+  display:grid;grid-template-columns:52px 1fr 52px;align-items:center;
+  gap:8px;position:relative;z-index:5;
+}
+.top-icon{
+  position:relative;width:46px;height:46px;border:1px solid #d8c58c33;
+  border-radius:50%;background:#ffffff12;color:#fffdf5;
+  font-size:27px;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 12px #0002;
+}
+.menu-trigger{font-size:25px}
+.notification-trigger{font-size:26px}
+.notification-dot{
+  position:absolute;right:-1px;top:-3px;width:18px;height:18px;border-radius:50%;
+  background:#c84b3d;color:white;font-size:11px;line-height:18px;font-weight:bold;
+}
+.brand{
+  display:flex!important;justify-content:center;align-items:center;gap:9px;
+  text-align:left!important;min-width:0;
+}
+.brand-mark{
+  font-family:Georgia,serif;font-size:44px;line-height:1;color:var(--champagne);
+  transform:rotate(-18deg);text-shadow:0 2px 10px #d6b35c30;
+}
+.brand-name{
+  font-family:Georgia,"Noto Serif Thai",serif!important;
+  font-size:25px!important;letter-spacing:2px!important;font-weight:500!important;
+  line-height:1.1;color:var(--champagne-light)!important;text-shadow:none!important;
+}
+.brand-sub{
+  font-size:10px!important;letter-spacing:2.2px!important;
+  color:#e5d5a7!important;margin-top:5px!important;
+}
+.status{
+  position:absolute!important;left:50%;bottom:54px;transform:translateX(-50%);
+  font-size:10px!important;color:#d7cba6!important;white-space:nowrap;
+}
+.member-menu{
+  display:none;position:absolute;z-index:20;left:18px;top:78px;width:230px;
+  padding:8px;background:#fdfaf3;border:1px solid #d8c58c;border-radius:14px;
+  box-shadow:0 12px 30px #0004;text-align:left;
+}
+.member-menu.open{display:block}
+.member-menu button{
+  display:block;width:100%;padding:11px 12px;border:0;border-bottom:1px solid #eee6d7;
+  background:transparent;color:#3e452b;text-align:left;font-size:13px;
+}
+.member-menu button:last-child{border-bottom:0}
+.content{padding:0 16px 22px!important;margin-top:-55px!important;position:relative;z-index:2}
+#homePage .member-card{
+  position:relative;overflow:hidden;margin:-2px 0 14px!important;padding:22px 20px 18px!important;
+  border:1px solid #bba45e!important;border-radius:23px!important;color:#fffdf2!important;
+  background:
+    radial-gradient(circle at 100% 100%,#d6b75b20 0 2%,transparent 32%),
+    radial-gradient(circle at 0 0,#d6b75b12 0 2%,transparent 35%),
+    linear-gradient(125deg,#646b3d 0%,#3a4127 48%,#252b18 100%)!important;
+  box-shadow:0 8px 22px #20251635!important;
+}
+#homePage .member-card:after{
+  content:"❀";position:absolute;right:-14px;bottom:-32px;font-size:145px;
+  line-height:1;color:#e6c46c;opacity:.12;pointer-events:none;
+}
+#homePage .card-head{align-items:center;gap:10px}
+#homePage .card-label,#homePage .visit-mini-label{color:#e9d9a9!important}
+#homePage .tier{
+  border:1px solid #e4c77d!important;border-radius:22px!important;
+  background:linear-gradient(135deg,#f1dfad,#c9a354)!important;
+  color:#343722!important;font-size:10px!important;font-weight:bold;
+}
+#homePage .member-name{
+  margin:18px 0 3px!important;font-size:25px!important;
+  font-family:"Noto Serif Thai",Georgia,serif!important;color:#fffdf2!important;
+}
+#homePage .member-phone,#homePage .points-caption,#homePage .visit-mini-caption{color:#f2ead5!important}
+#homePage .points-row{margin-top:19px!important;align-items:flex-end}
+#homePage .points-number,#homePage .visit-mini-number{color:#f0d58c!important;text-shadow:none!important}
+#homePage .visit-mini{border-left:1px solid #f5e9c455!important}
+#homePage .card-foot{border-top:1px solid #f5e9c433!important}
+#homePage .progress-text{color:#f4ebd5!important}
+#homePage .progress-line{background:#ffffff35!important;height:6px!important}
+#homePage .progress-fill{background:linear-gradient(90deg,#c9a24b,#f2dc9a)!important}
+.quick-grid{
+  position:relative;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:0!important;margin:14px 0 25px!important;padding:13px 8px!important;
+  border:1px solid #eee7dc!important;border-radius:22px!important;
+  background:linear-gradient(145deg,#fffdfa,#f4f0e9)!important;
+  box-shadow:0 8px 18px #302b1d1b!important;
+}
+.quick{
+  min-height:104px!important;padding:10px 4px!important;border:0!important;border-radius:0!important;
+  background:transparent!important;color:#3c4328!important;box-shadow:none!important;
+}
+.quick:before,.quick:after{content:none!important}
+.quick .ico{
+  width:47px!important;height:47px!important;margin:0 auto 8px!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  color:#41482b!important;font-size:32px!important;box-shadow:none!important;
+}
+.quick span:last-child{
+  color:#343a26!important;font-size:12px!important;font-weight:500!important;
+  text-shadow:none!important;line-height:1.35!important;
+}
+.quick:active{transform:scale(.97)}
+.home-offers-section{margin:20px 0 25px}
+.home-section-heading{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 4px 12px;
+}
+.home-section-heading h2{
+  margin:0;color:#41482b;font-size:17px;font-weight:700;line-height:1.45;
+}
+.home-section-heading h2:before{content:"✦";color:#b99542;margin-right:7px;font-size:14px}
+.home-section-heading button{
+  flex-shrink:0;border:0;background:transparent;color:#9b7a35;
+  font-size:13px;padding:4px 0;
+}
+.home-offer-row,.home-promo-row{display:flex;gap:12px;overflow-x:auto;padding:2px 0 8px;scroll-snap-type:x mandatory}
+.home-offer-row .panel,.home-promo-row .panel{
+  flex:0 0 92%;max-width:92%;margin:0!important;scroll-snap-align:start;
+  border:1px solid #d5c69b!important;border-radius:18px!important;overflow:hidden;
+  background:linear-gradient(135deg,#303720,#171d11)!important;color:#fff9e9!important;
+  box-shadow:0 7px 16px #272d1b22!important;padding:0!important;
+}
+.home-offer-row .panel img,.home-promo-row .panel img{
+  display:block;width:100%;height:150px;max-height:none!important;object-fit:cover;
+  border-radius:0!important;margin:0!important;
+}
+.home-offer-row .panel .panel-title,.home-promo-row .panel .panel-title{
+  color:#f0d89b!important;font-size:17px!important;padding:12px 14px 0;margin:0!important;
+}
+.home-offer-row .panel .notice,.home-promo-row .panel .notice{
+  color:#f4ead2!important;padding:5px 14px 12px;margin:0!important;font-size:12px;
+}
+.home-offer-row .panel .notice:last-child,.home-promo-row .panel .notice:last-child{
+  color:#dfc47b!important;
+}
+.recent-panel,.content .panel:not(.home-offer-row .panel):not(.home-promo-row .panel){
+  background:#fffdfa;border:1px solid #e8e0d4;border-radius:17px;
+}
+#memberOffersPage .panel{
+  background:#fffdfa!important;border:1px solid #e7dfd1!important;
+  border-radius:18px!important;box-shadow:0 5px 16px #312b1c12!important;
+  color:#33382a!important;padding:15px!important;
+}
+#memberOffersPage .panel-title{color:#41482b!important}
+#memberOffersPage .notice{color:#777765!important}
+.section-title{color:#41482b!important}
+.section-sub{color:#777765!important}
+.btn,.btn.gold{
+  border-radius:25px!important;background:linear-gradient(100deg,#d9b65f,#b78b34)!important;
+  color:#303520!important;box-shadow:0 4px 10px #b38c3b22!important;
+}
+.bottom-nav{
+  position:fixed!important;left:50%!important;transform:translateX(-50%)!important;
+  bottom:0!important;width:min(520px,100%)!important;z-index:50;
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  align-items:end!important;gap:2px!important;
+  padding:10px 5px calc(10px + env(safe-area-inset-bottom))!important;
+  border:0!important;border-top:1px solid #bba45d!important;border-radius:0!important;
+  background:linear-gradient(180deg,#333a22,#1b2013)!important;
+  box-shadow:0 -5px 20px #1a1e1230!important;
+}
+.nav-btn{
+  min-width:0!important;border:0!important;border-radius:10px!important;
+  background:transparent!important;color:#e8e2d2!important;
+  font-size:10px!important;line-height:1.3;padding:5px 1px!important;
+}
+.nav-btn b{display:block;font-size:22px!important;margin-bottom:3px;color:inherit}
+.nav-btn.active{background:transparent!important;border:0!important;box-shadow:none!important;color:#d8b765!important;font-weight:bold}
+.nav-booking{
+  transform:translateY(-12px);width:58px;height:58px;justify-self:center;
+  border-radius:50%!important;border:1px solid #e7ca75!important;
+  background:linear-gradient(145deg,#e4c16b,#b68b35)!important;
+  color:#343a22!important;box-shadow:0 5px 15px #c4a14b66!important;
+}
+.nav-booking b{font-size:27px!important}
+.toast{z-index:100;background:#343b22!important;color:#fff6df!important}
+@media(max-width:380px){
+  .brand-name{font-size:21px!important;letter-spacing:1.5px!important}
+  .brand-mark{font-size:36px}
+  .top-tools{grid-template-columns:44px 1fr 44px;gap:5px}
+  .top-icon{width:40px;height:40px}
+  .quick-grid{padding:10px 5px!important}
+  .quick{min-height:96px!important}
+  .quick span:last-child{font-size:10px!important}
+  #homePage .member-card{padding:18px 16px 16px!important}
+}
+
+
+/* Landscape offer cards: image left, information right, like the reference */
+.home-offer-row .panel,.home-promo-row .panel{
+  display:grid;grid-template-columns:42% minmax(0,1fr);grid-template-rows:auto auto auto;
+  align-items:center;min-height:170px;flex-basis:94%;max-width:94%;
+}
+.home-offer-row .panel img,.home-promo-row .panel img{
+  grid-column:1;grid-row:1 / 4;width:100%;height:100%;min-height:170px;max-height:none;
+  object-fit:cover;border-radius:0!important;margin:0!important;
+}
+.home-offer-row .panel .panel-title,.home-promo-row .panel .panel-title{
+  grid-column:2;grid-row:1;padding:12px 12px 2px;font-size:15px!important;
+}
+.home-offer-row .panel .notice,.home-promo-row .panel .notice{
+  grid-column:2;padding:3px 12px 8px;font-size:11px!important;line-height:1.45;
+}
+.home-offer-row .panel .notice:first-of-type,.home-promo-row .panel .notice:first-of-type{grid-row:2}
+.home-offer-row .panel .notice:last-child,.home-promo-row .panel .notice:last-child{grid-row:3}
+
 </style>
 </head>
 
@@ -1013,13 +1262,24 @@ body{background:linear-gradient(180deg,#20251b 0,#343a28 31%,#f7f5f1 31.1%,#f7f5
 <div class="app">
 
 <header class="top">
-  <div class="brand">
-    <div>
-      <div class="brand-name">NICHA MEMBER</div>
-      <div class="brand-sub">ณิชานวดเพื่อสุขภาพ · Loyalty Club</div>
+  <div class="top-tools">
+    <button class="top-icon menu-trigger" type="button" aria-label="เมนูสมาชิก" onclick="toggleMemberMenu()">☰</button>
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">❧</div>
+      <div>
+        <div class="brand-name">NICHA CAM</div>
+        <div class="brand-sub">NICHA SPA MEMBER</div>
+      </div>
     </div>
-    <div class="status" id="connectionStatus">กำลังเชื่อมต่อ…</div>
+    <button class="top-icon notification-trigger" type="button" aria-label="การแจ้งเตือน" onclick="showToast('ไม่มีการแจ้งเตือนใหม่')">♧<span class="notification-dot">2</span></button>
   </div>
+  <div class="member-menu" id="memberMenu">
+    <button onclick="showPage('memberPage');toggleMemberMenu(false)">ข้อมูลสมาชิก</button>
+    <button onclick="showPage('couponsPage');toggleMemberMenu(false)">คูปองของฉัน</button>
+    <button onclick="showPage('privilegesPage');toggleMemberMenu(false)">สิทธิพิเศษสมาชิก</button>
+    <button onclick="showPage('memberOffersPage');toggleMemberMenu(false)">คอร์สสมาชิก & โปรโมชั่น</button>
+  </div>
+  <div class="status" id="connectionStatus">กำลังเชื่อมต่อ…</div>
 </header>
 
 <main class="content">
@@ -1078,43 +1338,58 @@ body{background:linear-gradient(180deg,#20251b 0,#343a28 31%,#f7f5f1 31.1%,#f7f5
     <div class="quick-grid">
 
       <button class="quick" onclick="showPage('rewardsPage')">
-        <span class="ico">🎁</span>
+        <span class="ico">♧</span>
         <span>แลกของรางวัล</span>
       </button>
 
       <button class="quick" onclick="showPage('visitPage')">
-        <span class="ico">🌸</span>
+        <span class="ico">◷</span>
         <span>สะสมครบ 10 ฟรี 1</span>
       </button>
 
       <button class="quick" onclick="showPage('historyPage')">
-        <span class="ico">📜</span>
+        <span class="ico">☆</span>
         <span>ประวัติแต้มสะสม</span>
       </button>
 
       <button class="quick" onclick="showPage('couponsPage')">
-        <span class="ico">🎟️</span>
+        <span class="ico">▤</span>
         <span>คูปองของฉัน</span>
       </button>
 
       <button class="quick" onclick="showPage('privilegesPage')">
-        <span class="ico">👑</span>
+        <span class="ico">♕</span>
         <span>สิทธิพิเศษสมาชิก</span>
       </button>
 
-      <button class="quick" onclick="showPage('memberOffersPage')">
-        <span class="ico">🌿</span>
-        <span>คอร์สสมาชิก & โปรโมชั่น</span>
-      </button>
-
       <button class="quick" onclick="showPage('memberPage')">
-        <span class="ico">💎</span>
+        <span class="ico">♙</span>
         <span>ข้อมูลสมาชิก</span>
       </button>
 
     </div>
 
-    <div class="panel">
+    <section class="home-offers-section">
+      <div class="home-section-heading">
+        <h2>✦ คอร์สพิเศษเฉพาะสมาชิก ✦</h2>
+        <button type="button" onclick="showPage('memberOffersPage')">ดูทั้งหมด ›</button>
+      </div>
+      <div id="homeCoursesPreview" class="home-offer-row">
+        <div class="loader">กำลังโหลดคอร์สสมาชิก...</div>
+      </div>
+    </section>
+
+    <section class="home-offers-section">
+      <div class="home-section-heading">
+        <h2>โปรโมชั่นสำหรับคุณ</h2>
+        <button type="button" onclick="showPage('memberOffersPage')">ดูทั้งหมด ›</button>
+      </div>
+      <div id="homePromotionsPreview" class="home-promo-row">
+        <div class="loader">กำลังโหลดโปรโมชั่น...</div>
+      </div>
+    </section>
+
+    <div class="panel recent-panel">
       <div class="row-between">
         <div class="panel-title" style="margin:0">รายการล่าสุด</div>
         <button class="back" style="padding:0" onclick="showPage('historyPage')">ดูทั้งหมด ›</button>
@@ -1302,10 +1577,11 @@ body{background:linear-gradient(180deg,#20251b 0,#343a28 31%,#f7f5f1 31.1%,#f7f5
 </main>
 
 <nav class="bottom-nav">
-  <button class="nav-btn active" data-page="homePage" onclick="showPage('homePage')"><b>⌂</b>หน้าหลัก</button>
-  <button class="nav-btn" data-page="rewardsPage" onclick="showPage('rewardsPage')"><b>♧</b>แลกรางวัล</button>
+  <button class="nav-btn active" data-page="homePage" onclick="showPage('homePage')"><b>⌂</b>หน้าแรก</button>
+  <button class="nav-btn" data-page="rewardsPage" onclick="showPage('rewardsPage')"><b>♧</b>ของรางวัล</button>
+  <button class="nav-btn nav-booking" data-page="visitPage" onclick="showPage('visitPage')"><b>▣</b>สะสมครั้ง</button>
   <button class="nav-btn" data-page="historyPage" onclick="showPage('historyPage')"><b>▤</b>ประวัติแต้ม</button>
-  <button class="nav-btn" data-page="memberPage" onclick="showPage('memberPage')"><b>♙</b>ข้อมูลสมาชิก</button>
+  <button class="nav-btn" data-page="memberPage" onclick="showPage('memberPage')"><b>♙</b>สมาชิก</button>
 </nav>
 
 <div class="toast" id="toast"></div>
@@ -1527,6 +1803,7 @@ async function loadMember(){
       member=data.member;
       renderMember();
       document.getElementById('homeContent').classList.remove('hidden');
+      loadMemberOffers();
     }else{
       member=null;
       document.getElementById('registerBox').classList.remove('hidden');
@@ -2893,7 +3170,7 @@ function renderMemberOfferCards(items,box,emptyText,type){
   box.innerHTML='';
   if(!items.length){box.innerHTML='<div class="empty">'+emptyText+'</div>';return;}
   items.forEach(item=>{
-    const card=document.createElement('div');card.className='panel';
+    const card=document.createElement('div');card.className='panel offer-card';
     card.style.marginBottom='12px';
     if(item.image){
       const img=document.createElement('img');img.src=item.image;img.alt=item.title||'';
@@ -2918,6 +3195,7 @@ async function loadMemberOffers(forceRefresh=false){
   if(memberOffersLoaded&&!forceRefresh){
     renderMemberOfferCards(memberOffersCache.courses,coursesBox,'ยังไม่มีคอร์สพิเศษสำหรับสมาชิก','course');
     renderMemberOfferCards(memberOffersCache.promotions,promotionsBox,'ยังไม่มีโปรโมชั่นสำหรับคุณ','promotion');
+    renderHomeOfferPreviews();
     return;
   }
   coursesBox.innerHTML='<div class="loader">กำลังโหลดคอร์สสมาชิก...</div>';
@@ -2929,6 +3207,7 @@ async function loadMemberOffers(forceRefresh=false){
     memberOffersLoaded=true;
     renderMemberOfferCards(memberOffersCache.courses,coursesBox,'ยังไม่มีคอร์สพิเศษสำหรับสมาชิก','course');
     renderMemberOfferCards(memberOffersCache.promotions,promotionsBox,'ยังไม่มีโปรโมชั่นสำหรับคุณ','promotion');
+    renderHomeOfferPreviews();
   }catch(e){
     memberOffersLoaded=false;
     coursesBox.innerHTML='<div class="empty">'+(e.message||'โหลดคอร์สไม่สำเร็จ')+'</div>';
@@ -3048,6 +3327,27 @@ function formatDate(value){
 
 /* START */
 startApp();
+</script>
+
+
+<script>
+/* NICHA CAM visual-only helpers; existing CRM API and member functions remain unchanged. */
+function toggleMemberMenu(force){
+  const menu=document.getElementById('memberMenu');
+  if(!menu)return;
+  const open=typeof force==='boolean'?force:!menu.classList.contains('open');
+  menu.classList.toggle('open',open);
+}
+document.addEventListener('click',function(e){
+  const menu=document.getElementById('memberMenu');
+  if(menu&&!e.target.closest('.member-menu')&&!e.target.closest('.menu-trigger'))menu.classList.remove('open');
+});
+function renderHomeOfferPreviews(){
+  const courseBox=document.getElementById('homeCoursesPreview');
+  const promoBox=document.getElementById('homePromotionsPreview');
+  if(courseBox)renderMemberOfferCards(memberOffersCache.courses,courseBox,'ยังไม่มีคอร์สพิเศษสำหรับสมาชิก','course');
+  if(promoBox)renderMemberOfferCards(memberOffersCache.promotions,promoBox,'ยังไม่มีโปรโมชั่นสำหรับคุณ','promotion');
+}
 </script>
 
 </body>
