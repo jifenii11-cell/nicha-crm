@@ -1255,6 +1255,104 @@ body{
 .home-offer-row .panel .notice:first-of-type,.home-promo-row .panel .notice:first-of-type{grid-row:2}
 .home-offer-row .panel .notice:last-child,.home-promo-row .panel .notice:last-child{grid-row:3}
 
+
+/* ===== PRECISE MEMBER CARD MATCH: NICHA CAM REFERENCE ===== */
+.top{min-height:180px!important;padding-top:27px!important;padding-bottom:70px!important}
+.top-tools{grid-template-columns:52px 1fr 52px!important}
+.brand{gap:8px!important}
+.brand-mark{font-size:49px!important}
+.brand-name{font-size:27px!important;letter-spacing:2.4px!important}
+.brand-sub{font-size:10px!important;letter-spacing:2.4px!important}
+.content{margin-top:-1px!important;padding-left:16px!important;padding-right:16px!important}
+#homePage .member-card{
+  min-height:344px!important;position:relative!important;isolation:isolate;
+  margin:-1px 0 14px!important;padding:27px 19px 22px!important;
+  border-radius:23px!important;overflow:hidden!important;
+  background:
+    radial-gradient(ellipse at 83% 10%,#b3a45b4a 0%,transparent 43%),
+    linear-gradient(115deg,#505936 0%,#343c24 50%,#242b19 100%)!important;
+  border:1px solid #8c824b!important;
+  box-shadow:0 8px 20px #1b201333!important;
+}
+#homePage .member-card:after{content:none!important}
+.member-card-top{
+  position:relative;z-index:2;display:grid;grid-template-columns:116px 1fr;
+  align-items:center;gap:14px;min-height:128px;
+}
+.member-emblem{
+  width:112px;height:112px;border:2px solid #c7ad62;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:#fff9e9;background:linear-gradient(145deg,#ffffff08,#00000012);
+  box-shadow:inset 0 0 0 4px #d6bd6b16;
+}
+.member-emblem span{font-family:Georgia,serif;font-size:53px;line-height:1;color:#fffdf5}
+.member-emblem small{font-family:Georgia,serif;font-size:10px;letter-spacing:1px;margin-top:4px}
+.member-identity{min-width:0;position:relative;z-index:2}
+.member-greeting{font-size:15px;color:#fff9e9;margin-bottom:5px}
+.member-name-line{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#homePage .member-name{
+  margin:0!important;font-size:26px!important;line-height:1.3!important;
+  color:#fffdf5!important;font-weight:700!important;white-space:nowrap;
+}
+#homePage .tier{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:28px;padding:3px 12px!important;border-radius:18px!important;
+  font-size:10px!important;letter-spacing:.3px;
+  background:linear-gradient(135deg,#f3dfaa,#c7a04e)!important;
+  color:#343820!important;border:1px solid #f0d99a!important;
+}
+.member-code-line{margin-top:8px;color:#f4ead1;font-size:13px;letter-spacing:.2px}
+.member-card-stats{
+  position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;
+  margin-top:28px;min-height:120px;
+}
+.member-points-block{padding:0 14px 0 3px;border-right:1px solid #e4d49b55}
+.member-tier-block{padding:0 0 0 28px}
+#homePage .member-card .card-label{
+  color:#f5edda!important;font-size:13px!important;font-weight:500;
+}
+.member-points-line{display:flex;align-items:baseline;gap:8px;margin:4px 0 1px}
+#homePage .member-points-line strong{
+  font-family:Arial,sans-serif;font-size:44px;line-height:1.15;
+  color:#e7c66e;font-weight:700;letter-spacing:-1px;
+}
+.member-points-line span{font-size:17px;color:#fff8e9}
+#homePage .member-points-block .points-caption{
+  margin-top:8px;padding-top:7px;border-top:1px solid #f1e6c22b;
+  color:#fff8e9!important;font-size:12px!important;
+}
+#homePage .member-tier-block>strong{
+  display:block;font-size:25px;line-height:1.3;color:#e6c36b;
+  margin:3px 0 13px;font-weight:700;
+}
+.member-spend-label{font-size:12px;color:#f2e9d5;margin-bottom:2px}
+.member-spend-value{font-size:18px;color:#fffdf5;font-weight:500}
+.member-card-botanical{
+  position:absolute;right:-10px;bottom:-10px;width:205px;height:185px;
+  color:#d7b65e;opacity:.62;z-index:1;pointer-events:none;
+}
+.member-card-botanical svg{width:100%;height:100%;overflow:visible}
+.member-card-hidden-data{
+  position:absolute!important;width:1px!important;height:1px!important;
+  overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;
+}
+@media(max-width:390px){
+  #homePage .member-card{min-height:315px!important;padding:21px 15px 18px!important}
+  .member-card-top{grid-template-columns:94px 1fr;gap:11px;min-height:108px}
+  .member-emblem{width:90px;height:90px}
+  .member-emblem span{font-size:44px}
+  #homePage .member-name{font-size:21px!important}
+  #homePage .tier{font-size:9px!important;padding:2px 8px!important}
+  .member-greeting{font-size:13px}
+  .member-code-line{font-size:11px}
+  .member-card-stats{margin-top:24px;min-height:105px}
+  .member-tier-block{padding-left:17px}
+  #homePage .member-points-line strong{font-size:38px}
+  #homePage .member-tier-block>strong{font-size:22px}
+  .member-spend-value{font-size:16px}
+  .member-card-botanical{width:165px;height:150px;right:-8px;bottom:-8px}
+}
+
 </style>
 </head>
 
@@ -1295,42 +1393,54 @@ body{
     </div>
 
     <div class="member-card">
-      <div class="card-head">
-        <div class="card-label">NICHA MEMBER CARD</div>
-        <div class="tier" id="tierLabel">รอตรวจสอบ</div>
-      </div>
-
-      <div class="member-name" id="memberName">สมาชิก NICHA</div>
-      <div class="member-phone" id="memberPhone">—</div>
-
-      <div class="points-row">
-        <div>
-          <div class="card-label">YOUR POINTS</div>
-          <div class="points-number" id="pointsValue">0</div>
-          <div class="points-caption">คะแนนสะสมของคุณ</div>
-        </div>
-
-        <div class="visit-mini">
-          <div class="visit-mini-label">VISIT COUNT</div>
-          <div class="visit-mini-number" id="memberVisitsValue">—/50</div>
-          <div class="visit-mini-caption">ครั้งสะสม</div>
+      <div class="member-card-top">
+        <div class="member-emblem"><span>N</span><small>NICHA SPA</small></div>
+        <div class="member-identity">
+          <div class="member-greeting">สวัสดีค่ะ</div>
+          <div class="member-name-line">
+            <div class="member-name" id="memberName">สมาชิก NICHA</div>
+            <div class="tier" id="tierLabel">รอตรวจสอบ</div>
+          </div>
+          <div class="member-code-line">Member ID : <span id="memberCode">—</span></div>
         </div>
       </div>
 
-      <div class="card-foot">
-        <div class="progress-text">
-          <span id="tierProgressText">ระดับสมาชิก</span>
-          <span id="nextTierText">—</span>
+      <div class="member-card-stats">
+        <div class="member-points-block">
+          <div class="card-label">แต้มคงเหลือ</div>
+          <div class="member-points-line"><strong id="pointsValue">0</strong><span>แต้ม</span></div>
+          <div class="points-caption">100 บาท = 1 แต้ม</div>
         </div>
+        <div class="member-tier-block">
+          <div class="card-label">ระดับสมาชิก</div>
+          <strong id="memberTierDisplay">รอตรวจสอบ</strong>
+          <div class="member-spend-label">ยอดใช้จ่ายสะสม</div>
+          <div class="member-spend-value" id="memberSpendValue">กำลังโหลด...</div>
+        </div>
+      </div>
 
-        <div class="progress-line">
-          <div class="progress-fill" id="tierProgress"></div>
-        </div>
+      <div class="member-card-botanical" aria-hidden="true">
+        <svg viewBox="0 0 220 190" role="presentation">
+          <g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M110 178 C80 130 80 75 110 18 C140 75 140 130 110 178Z"/>
+            <path d="M110 178 C52 145 23 103 28 62 C75 78 103 119 110 178Z"/>
+            <path d="M110 178 C168 145 197 103 192 62 C145 78 117 119 110 178Z"/>
+            <path d="M110 178 C65 166 30 143 12 111 C57 104 91 132 110 178Z"/>
+            <path d="M110 178 C155 166 190 143 208 111 C163 104 129 132 110 178Z"/>
+            <path d="M110 178 C78 158 59 133 58 105 C91 119 106 146 110 178Z"/>
+            <path d="M110 178 C142 158 161 133 162 105 C129 119 114 146 110 178Z"/>
+          </g>
+        </svg>
+      </div>
 
-        <div class="progress-text">
-          <span id="spendText">ยอดใช้จ่ายสะสม —</span>
-          <span id="needText"></span>
-        </div>
+      <div class="member-card-hidden-data" aria-hidden="true">
+        <span id="memberPhone">—</span>
+        <span id="memberVisitsValue">—/50</span>
+        <span id="tierProgressText">ระดับสมาชิก</span>
+        <span id="nextTierText">—</span>
+        <span id="spendText">ยอดใช้จ่ายสะสม —</span>
+        <span id="needText"></span>
+        <span class="progress-line"><span class="progress-fill" id="tierProgress"></span></span>
       </div>
     </div>
 
@@ -1978,6 +2088,10 @@ function renderTierSpending(){
 
   if(!info.verified){
     document.getElementById('tierLabel').textContent='รอตรวจสอบ';
+    const visualTier=document.getElementById('memberTierDisplay');
+    if(visualTier)visualTier.textContent='รอตรวจสอบ';
+    const visualSpend=document.getElementById('memberSpendValue');
+    if(visualSpend)visualSpend.textContent='กำลังตรวจสอบ';
     document.getElementById('tierProgress').style.width='0%';
     document.getElementById('tierProgressText').textContent='ระดับสมาชิก';
     document.getElementById('nextTierText').textContent='รอตรวจสอบยอดใช้จ่าย';
@@ -1987,6 +2101,10 @@ function renderTierSpending(){
   }
 
   document.getElementById('tierLabel').textContent=info.tier.name;
+  const visualTier=document.getElementById('memberTierDisplay');
+  if(visualTier)visualTier.textContent=info.tier.name;
+  const visualSpend=document.getElementById('memberSpendValue');
+  if(visualSpend)visualSpend.textContent=money(info.spend)+' บาท';
 
   const next=info.tier.next;
 
@@ -2066,6 +2184,9 @@ function renderMember(){
   document.getElementById('memberName').textContent=name;
   document.getElementById('memberPhone').textContent=phone;
   document.getElementById('pointsValue').textContent=money(points);
+  const memberCode=member.memberId||member.memberCode||member.code||member.id||'';
+  const memberCodeEl=document.getElementById('memberCode');
+  if(memberCodeEl)memberCodeEl.textContent=memberCode?String(memberCode):'—';
 
   renderTierSpending();
   renderMemberInfo();
