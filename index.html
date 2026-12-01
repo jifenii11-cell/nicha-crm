@@ -1353,6 +1353,22 @@ body{
   .member-card-botanical{width:165px;height:150px;right:-8px;bottom:-8px}
 }
 
+
+/* Show accumulated visit count on the member card */
+.member-visits-visible{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  margin-top:8px;padding-top:7px;border-top:1px solid #f1e6c233;
+  color:#f5edda;font-size:11px;line-height:1.35;
+  position:relative;z-index:3;
+}
+.member-visits-visible strong{
+  color:#f0d58c;font-size:14px;font-weight:700;white-space:nowrap;
+}
+@media(max-width:390px){
+  .member-visits-visible{font-size:10px}
+  .member-visits-visible strong{font-size:13px}
+}
+
 </style>
 </head>
 
@@ -1410,6 +1426,10 @@ body{
           <div class="card-label">แต้มคงเหลือ</div>
           <div class="member-points-line"><strong id="pointsValue">0</strong><span>แต้ม</span></div>
           <div class="points-caption">100 บาท = 1 แต้ม</div>
+          <div class="member-visits-visible">
+            <span>จำนวนครั้งสะสม</span>
+            <strong id="memberVisitsDisplay">กำลังโหลด...</strong>
+          </div>
         </div>
         <div class="member-tier-block">
           <div class="card-label">ระดับสมาชิก</div>
@@ -1802,38 +1822,69 @@ function showPageDisabledHome(){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
-/* JSONP */
-function jsonp(action,params={}){
-  return new Promise((resolve,reject)=>{
-    const cb='nicha_cb_'+Date.now()+'_'+Math.floor(Math.random()*100000);
-    const script=document.createElement('script');
+/* JSONP — fast, retry once, always clean up */
+function jsonp(action,params={},options={}){
+  const timeoutMs=Number(options.timeout)||9000;
+  const maxAttempts=Number(options.attempts)||2;
 
-    const timer=setTimeout(()=>{
-      cleanup();
-      reject(new Error('เชื่อมต่อระบบไม่สำเร็จ กรุณาลองใหม่'));
-    },15000);
+  function request(attempt){
+    return new Promise((resolve,reject)=>{
+      const cb='nicha_cb_'+Date.now()+'_'+Math.floor(Math.random()*1000000);
+      const script=document.createElement('script');
+      let finished=false;
 
-    function cleanup(){
-      clearTimeout(timer);
-      delete window[cb];
-      if(script.parentNode)script.parentNode.removeChild(script);
-    }
+      const cleanup=()=>{
+        clearTimeout(timer);
+        script.onerror=null;
+        if(script.parentNode)script.parentNode.removeChild(script);
+        try{delete window[cb];}catch(_){window[cb]=undefined;}
+      };
 
-    window[cb]=(data)=>{
-      cleanup();
-      resolve(data);
-    };
+      const finish=(error,data)=>{
+        if(finished)return;
+        finished=true;
+        cleanup();
+        if(error)reject(error);
+        else resolve(data);
+      };
 
-    const query=new URLSearchParams({...params,action,callback:cb});
-    script.src=API_URL+'?'+query.toString();
+      const timer=setTimeout(()=>{
+        finish(new Error('ระบบตอบกลับช้าเกินกำหนด'));
+      },timeoutMs);
 
-    script.onerror=()=>{
-      cleanup();
-      reject(new Error('ไม่สามารถเชื่อมต่อฐานข้อมูลได้'));
-    };
+      window[cb]=(data)=>{
+        if(!data||typeof data!=='object'){
+          finish(new Error('ข้อมูลตอบกลับจากระบบไม่ถูกต้อง'));
+          return;
+        }
+        finish(null,data);
+      };
 
-    document.body.appendChild(script);
-  });
+      const query=new URLSearchParams();
+      Object.entries(params||{}).forEach(([key,value])=>{
+        if(value!==undefined&&value!==null)query.set(key,String(value));
+      });
+      query.set('action',action);
+      query.set('callback',cb);
+      query.set('_',String(Date.now()));
+
+      script.async=true;
+      script.src=API_URL+(API_URL.includes('?')?'&':'?')+query.toString();
+      script.onerror=()=>finish(new Error('ไม่สามารถเรียก Google Apps Script ได้'));
+      document.head.appendChild(script);
+    }).catch(error=>{
+      if(attempt+1<maxAttempts){
+        return new Promise(resolve=>setTimeout(resolve,350))
+          .then(()=>request(attempt+1));
+      }
+      throw new Error(
+        action==='getMember'
+          ?'เชื่อมต่อฐานข้อมูลสมาชิกไม่สำเร็จ กรุณาลองเปิดใหม่อีกครั้ง'
+          :(error.message||'เชื่อมต่อระบบไม่สำเร็จ')
+      );
+    });
+  }
+  return request(0);
 }
 
 /* NICHA CUSTOMER ACTIVITY TRACKER — automatic, records navigation only */
@@ -1889,11 +1940,12 @@ async function startApp(){
 
     const profile=await liff.getProfile();
     lineUserId=profile.userId;
-    nichaStartActivityTracking_();
 
-    document.getElementById('connectionStatus').textContent='เชื่อมต่อแล้ว';
+    document.getElementById('connectionStatus').textContent='กำลังโหลดข้อมูลสมาชิก...';
 
+    // Load the essential member record first; start the background tracker afterwards.
     await loadMember();
+    nichaStartActivityTracking_();
 
   }catch(e){
     document.getElementById('connectionStatus').textContent='เชื่อมต่อไม่สำเร็จ';
@@ -1913,14 +1965,17 @@ async function loadMember(){
       member=data.member;
       renderMember();
       document.getElementById('homeContent').classList.remove('hidden');
+      document.getElementById('connectionStatus').textContent='เชื่อมต่อแล้ว';
       loadMemberOffers();
     }else{
       member=null;
       document.getElementById('registerBox').classList.remove('hidden');
+      document.getElementById('connectionStatus').textContent='เชื่อมต่อแล้ว';
     }
 
   }catch(e){
-    document.getElementById('loading').textContent=e.message;
+    document.getElementById('connectionStatus').textContent='เชื่อมต่อฐานข้อมูลไม่สำเร็จ';
+    document.getElementById('loading').textContent=(e.message||'โหลดข้อมูลสมาชิกไม่สำเร็จ')+' กดรีเฟรชเพื่อลองอีกครั้ง';
     console.error('โหลดสมาชิกไม่สำเร็จ:',e);
   }
 }
@@ -2141,10 +2196,14 @@ async function loadMemberVisitCount(){
   if(!lineUserId){
     memberVisitCount=null;
     display.textContent='—/50';
+    const visible=document.getElementById('memberVisitsDisplay');
+    if(visible)visible.textContent='— ครั้ง';
     return;
   }
 
   display.textContent='—/50';
+  const visibleLoading=document.getElementById('memberVisitsDisplay');
+  if(visibleLoading)visibleLoading.textContent='กำลังโหลด...';
 
   try{
     const data=await jsonp('getMemberVisits',{lineUserId});
@@ -2161,12 +2220,16 @@ async function loadMemberVisitCount(){
 
     memberVisitCount=count;
     display.textContent=money(count)+'/50';
+    const visible=document.getElementById('memberVisitsDisplay');
+    if(visible)visible.textContent=money(count)+' ครั้ง';
     const infoVisits=document.getElementById('infoVisitCount');
     if(infoVisits)infoVisits.textContent=money(count)+' ครั้ง';
 
   }catch(e){
     memberVisitCount=null;
     display.textContent='—/50';
+    const visible=document.getElementById('memberVisitsDisplay');
+    if(visible)visible.textContent='ไม่สามารถโหลดได้';
     const infoVisits=document.getElementById('infoVisitCount');
     if(infoVisits)infoVisits.textContent='ไม่สามารถโหลดได้';
     console.error('โหลดจำนวนครั้งสะสมไม่สำเร็จ:',e);
