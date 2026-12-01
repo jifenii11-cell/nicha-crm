@@ -1484,6 +1484,85 @@ body{
   .home-offer-row .panel .notice,.home-promo-row .panel .notice{font-size:10px!important;padding:3px 10px 6px!important}
 }
 
+
+
+/* NICHA FIX: actual rendered member-course cards on Index home preview */
+#homeCoursesPreview .offer-card,
+#homePromotionsPreview .offer-card{
+  display:grid!important;
+  grid-template-columns:minmax(0,42%) minmax(0,1fr)!important;
+  grid-template-rows:auto auto auto!important;
+  align-items:stretch!important;
+  min-height:178px!important;
+  padding:0!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+}
+#homeCoursesPreview .member-offer-image-frame,
+#homePromotionsPreview .member-offer-image-frame{
+  grid-column:1!important;
+  grid-row:1 / 4!important;
+  width:100%!important;
+  height:178px!important;
+  min-height:178px!important;
+  max-height:178px!important;
+  aspect-ratio:auto!important;
+  margin:0!important;
+  padding:9px!important;
+  border:0!important;
+  border-right:1px solid #b9a36b!important;
+  border-radius:0!important;
+  background:linear-gradient(145deg,#faf7f0,#e9e1d0)!important;
+  box-sizing:border-box!important;
+}
+#homeCoursesPreview .member-offer-image,
+#homePromotionsPreview .member-offer-image{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:9px!important;
+  background:transparent!important;
+}
+#homeCoursesPreview .offer-card > .panel-title,
+#homePromotionsPreview .offer-card > .panel-title{
+  grid-column:2!important;
+  grid-row:1!important;
+  align-self:end!important;
+  padding:13px 13px 5px!important;
+  margin:0!important;
+  line-height:1.4!important;
+  overflow-wrap:anywhere!important;
+}
+#homeCoursesPreview .offer-card > .notice,
+#homePromotionsPreview .offer-card > .notice{
+  grid-column:2!important;
+  padding:4px 13px 8px!important;
+  margin:0!important;
+  line-height:1.5!important;
+  overflow-wrap:anywhere!important;
+}
+#homeCoursesPreview .offer-card > .notice:first-of-type,
+#homePromotionsPreview .offer-card > .notice:first-of-type{grid-row:2!important}
+#homeCoursesPreview .offer-card > .notice:last-child,
+#homePromotionsPreview .offer-card > .notice:last-child{grid-row:3!important;align-self:start!important}
+@media(max-width:390px){
+  #homeCoursesPreview .offer-card,
+  #homePromotionsPreview .offer-card{min-height:160px!important;grid-template-columns:minmax(0,40%) minmax(0,1fr)!important}
+  #homeCoursesPreview .member-offer-image-frame,
+  #homePromotionsPreview .member-offer-image-frame{height:160px!important;min-height:160px!important;max-height:160px!important;padding:7px!important}
+  #homeCoursesPreview .offer-card > .panel-title,
+  #homePromotionsPreview .offer-card > .panel-title{font-size:14px!important;padding:10px 10px 4px!important}
+  #homeCoursesPreview .offer-card > .notice,
+  #homePromotionsPreview .offer-card > .notice{font-size:10px!important;padding:3px 10px 6px!important}
+}
+
 </style>
 </head>
 
