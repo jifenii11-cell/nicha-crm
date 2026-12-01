@@ -74,6 +74,14 @@ async function api(action,params={}){
   return res.json();
 }
 
+
+function memberOfferImagePreviewUrl(value){
+  const raw=String(value||'').trim();
+  if(!raw)return '';
+  const m=raw.match(/(?:drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=|thumbnail\?id=))([A-Za-z0-9_-]+)/);
+  return m&&m[1]?'https://drive.google.com/thumbnail?id='+encodeURIComponent(m[1])+'&sz=w900':raw;
+}
+
 function showStatus(msg,isError=false){
   const el=document.getElementById('statusBox');
   el.textContent=msg;
@@ -126,9 +134,9 @@ function renderList(){
     row.className='item';
     if(item.image){
       const img=document.createElement('img');
-      img.src=item.image;
+      img.src=memberOfferImagePreviewUrl(item.image);
       img.alt='';
-      img.onerror=()=>img.remove();
+      img.onerror=()=>{img.remove();};
       row.appendChild(img);
     }
     const info=document.createElement('div');
@@ -166,7 +174,7 @@ function editItem(item){
   document.getElementById('saveBtn').textContent='บันทึกการแก้ไข';
   document.getElementById('imageFile').value='';
   const preview=document.getElementById('imagePreview');
-  preview.src=item.image||'';
+  preview.src=memberOfferImagePreviewUrl(item.image)||'';
   preview.classList.toggle('hidden',!item.image);
   document.getElementById('imageMessage').textContent=item.image?'มีรูปภาพที่บันทึกไว้แล้ว':'ยังไม่มีรูปภาพ';
   window.scrollTo({top:0,behavior:'smooth'});
@@ -193,29 +201,39 @@ function editItem(item){
   reader.readAsDataURL(file);
 });
 
-async function uploadImage(){
-  if(!staffPIN){showStatus('ไม่พบ PIN พนักงาน กรุณากลับ Staff Center แล้วเข้าสู่ระบบใหม่',true);return;}
+async function uploadSelectedImage(){
   const input=document.getElementById('imageFile');
   const file=input.files&&input.files[0];
-  if(!file){showStatus('กรุณาเลือกรูปภาพก่อน',true);return;}
+  if(!file)return document.getElementById('image').value;
+  if(!staffPIN)throw new Error('ไม่พบ PIN พนักงาน กรุณากลับ Staff Center แล้วเข้าสู่ระบบใหม่');
+  const allowed=['image/jpeg','image/png','image/webp','image/gif'];
+  if(!allowed.includes(file.type))throw new Error('รองรับเฉพาะ JPG, PNG, WEBP หรือ GIF');
+  if(file.size>5*1024*1024)throw new Error('รูปภาพต้องมีขนาดไม่เกิน 5 MB');
+  const dataUrl=await new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(reader.result);
+    reader.onerror=()=>reject(new Error('อ่านไฟล์รูปภาพไม่สำเร็จ'));
+    reader.readAsDataURL(file);
+  });
+  const result=await api('uploadMemberOfferImage',{dataUrl,fileName:file.name});
+  if(!result.success||!result.imageUrl)throw new Error(result.message||'อัปโหลดรูปไม่สำเร็จ');
+  document.getElementById('image').value=result.imageUrl;
+  // เคลียร์ไฟล์ที่เลือกหลังอัปโหลด เพื่อไม่ให้อัปโหลดซ้ำอีกครั้งตอนกดบันทึก
+  document.getElementById('imageFile').value='';
+  const preview=document.getElementById('imagePreview');
+  preview.src=memberOfferImagePreviewUrl(result.imageUrl);
+  preview.classList.remove('hidden');
+  document.getElementById('imageMessage').textContent='อัปโหลดรูปเข้า NICHA CAM PROMOTION แล้ว';
+  return result.imageUrl;
+}
+
+async function uploadImage(){
   const btn=document.getElementById('uploadBtn');
-  const message=document.getElementById('imageMessage');
   btn.disabled=true;btn.textContent='กำลังอัปโหลด...';
   try{
-    const dataUrl=await new Promise((resolve,reject)=>{
-      const reader=new FileReader();
-      reader.onload=()=>resolve(reader.result);
-      reader.onerror=()=>reject(new Error('อ่านไฟล์รูปภาพไม่สำเร็จ'));
-      reader.readAsDataURL(file);
-    });
-    const result=await api('uploadMemberOfferImage',{dataUrl,fileName:file.name});
-    if(!result.success||!result.imageUrl)throw new Error(result.message||'อัปโหลดรูปไม่สำเร็จ');
-    document.getElementById('image').value=result.imageUrl;
-    const preview=document.getElementById('imagePreview');
-    preview.src=result.imageUrl;
-    preview.classList.remove('hidden');
-    message.textContent='อัปโหลดรูปสำเร็จ พร้อมบันทึกรายการ';
-    showStatus('อัปโหลดรูปภาพสำเร็จแล้ว กรุณากดบันทึกรายการเพื่อบันทึก URL รูปภาพ');
+    const url=await uploadSelectedImage();
+    if(!url)throw new Error('กรุณาเลือกรูปภาพก่อน');
+    showStatus('อัปโหลดรูปเข้าโฟลเดอร์ NICHA CAM PROMOTION สำเร็จแล้ว กดบันทึกรายการเพื่อเก็บ URL ลงฐานข้อมูล');
   }catch(e){showStatus(e.message,true);}
   finally{btn.disabled=false;btn.textContent='อัปโหลดรูปภาพ';}
 }
@@ -227,6 +245,8 @@ async function saveItem(){
   const btn=document.getElementById('saveBtn');
   btn.disabled=true;
   try{
+    // หากเลือกรูปใหม่ ระบบอัปโหลดเข้า Drive ก่อน แล้วจึงบันทึก URL ลงชีต MemberOffers อัตโนมัติ
+    const imageUrl=await uploadSelectedImage();
     const p={
       id:document.getElementById('itemId').value,
       type:currentType,
@@ -234,7 +254,7 @@ async function saveItem(){
       duration:document.getElementById('duration').value,
       price:document.getElementById('price').value,
       description:document.getElementById('description').value,
-      image:document.getElementById('image').value,
+      image:imageUrl,
       startDate:document.getElementById('startDate').value,
       endDate:document.getElementById('endDate').value,
       status:document.getElementById('status').value,
@@ -242,7 +262,7 @@ async function saveItem(){
     };
     const data=await api('saveMemberOffer',p);
     if(!data.success)throw new Error(data.message||'บันทึกไม่สำเร็จ');
-    showStatus('บันทึกรายการสำเร็จ');
+    showStatus('บันทึกรายการและ URL รูปภาพลงฐานข้อมูล MemberOffers สำเร็จ');
     resetForm();
     await loadItems();
   }catch(e){showStatus(e.message,true);}
