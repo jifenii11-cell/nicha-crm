@@ -1369,6 +1369,31 @@ body{
   .member-visits-visible strong{font-size:13px}
 }
 
+
+
+/* NICHA — member special course image fit (Index only) */
+.home-offer-row .panel img{
+  object-fit:contain!important;
+  object-position:center!important;
+  background:linear-gradient(145deg,#f8f5ed,#eee8d9)!important;
+  padding:8px!important;
+  box-sizing:border-box!important;
+}
+#memberCoursesList .offer-card > img{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  max-height:none!important;
+  aspect-ratio:16/9!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  background:linear-gradient(145deg,#faf7f0,#eee8d9)!important;
+  border:1px solid #e8dfcc!important;
+  border-radius:14px!important;
+  padding:8px!important;
+  box-sizing:border-box!important;
+  margin:0 0 13px!important;
+}
 </style>
 </head>
 
@@ -3348,47 +3373,19 @@ function formatDateTime(value){
   })+' น.';
 }
 
-/* MEMBER COURSES & PERSONALIZED PROMOTIONS — image display compatibility fix */
+/* MEMBER COURSES & PERSONALIZED PROMOTIONS — separate read-only member display */
 function offerText(value){return String(value||'').trim();}
-
-// แปลงลิงก์ Google Drive ให้เป็นลิงก์ภาพโดยตรงสำหรับแสดงบนหน้าเว็บสมาชิก
-function memberOfferImageUrl(value){
-  const raw=String(value||'').trim();
-  if(!raw)return '';
-  const m=raw.match(/(?:drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=|thumbnail\?id=))([A-Za-z0-9_-]+)/);
-  return m&&m[1]?'https://drive.google.com/thumbnail?id='+encodeURIComponent(m[1])+'&sz=w1200':raw;
-}
-
 function renderMemberOfferCards(items,box,emptyText,type){
   box.innerHTML='';
   if(!items.length){box.innerHTML='<div class="empty">'+emptyText+'</div>';return;}
   items.forEach(item=>{
     const card=document.createElement('div');card.className='panel offer-card';
     card.style.marginBottom='12px';
-    const originalImage=item.image||item.imageUrl||item.photo||item.photoUrl||'';
-    const imageUrl=memberOfferImageUrl(originalImage);
-    if(imageUrl){
-      const frame=document.createElement('div');
-      frame.style.width='100%';frame.style.marginBottom='12px';
-      frame.style.borderRadius='12px';frame.style.overflow='hidden';
-      frame.style.background='#eee9df';
-      const img=document.createElement('img');
-      img.src=imageUrl;img.alt=item.title||'NICHA SPA';
-      img.loading='lazy';img.decoding='async';img.style.display='block';
-      img.style.width='100%';img.style.maxHeight='260px';img.style.objectFit='cover';
-      img.style.borderRadius='12px';
-      img.onerror=function(){
-        if(!this.dataset.fallbackTried){
-          this.dataset.fallbackTried='1';
-          const idMatch=String(originalImage).match(/(?:drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=|thumbnail\?id=))([A-Za-z0-9_-]+)/);
-          if(idMatch&&idMatch[1]){this.src='https://drive.google.com/uc?export=download&id='+encodeURIComponent(idMatch[1]);return;}
-        }
-        frame.innerHTML='';frame.style.minHeight='110px';
-        frame.style.display='flex';frame.style.alignItems='center';frame.style.justifyContent='center';
-        frame.style.color='#8a7956';frame.style.fontSize='12px';
-        frame.textContent='NICHA MEMBER';
-      };
-      frame.appendChild(img);card.appendChild(frame);
+    if(item.image){
+      const img=document.createElement('img');img.src=item.image;img.alt=item.title||'';
+      img.loading='lazy';img.style.width='100%';img.style.maxHeight='220px';
+      img.style.objectFit='contain';img.style.aspectRatio='16 / 9';img.style.background='#f3eee3';img.style.borderRadius='14px';img.style.marginBottom='12px';
+      img.onerror=()=>img.remove();card.appendChild(img);
     }
     const title=document.createElement('div');title.className='panel-title';title.textContent=item.title||'NICHA';card.appendChild(title);
     if(item.description){const d=document.createElement('p');d.className='notice';d.textContent=item.description;card.appendChild(d);}
