@@ -1508,11 +1508,11 @@ body{
   max-height:178px!important;
   aspect-ratio:auto!important;
   margin:0!important;
-  padding:9px!important;
+  padding:0!important;
   border:0!important;
   border-right:1px solid #b9a36b!important;
   border-radius:0!important;
-  background:linear-gradient(145deg,#faf7f0,#e9e1d0)!important;
+  background:#fff!important;
   box-sizing:border-box!important;
 }
 #homeCoursesPreview .member-offer-image,
@@ -1522,13 +1522,13 @@ body{
   height:100%!important;
   max-width:100%!important;
   max-height:100%!important;
-  object-fit:contain!important;
+  object-fit:cover!important;
   object-position:center!important;
   padding:0!important;
   margin:0!important;
   border:0!important;
-  border-radius:9px!important;
-  background:transparent!important;
+  border-radius:0!important;
+  background:#fff!important;
 }
 #homeCoursesPreview .offer-card > .panel-title,
 #homePromotionsPreview .offer-card > .panel-title{
@@ -1556,7 +1556,7 @@ body{
   #homeCoursesPreview .offer-card,
   #homePromotionsPreview .offer-card{min-height:160px!important;grid-template-columns:minmax(0,40%) minmax(0,1fr)!important}
   #homeCoursesPreview .member-offer-image-frame,
-  #homePromotionsPreview .member-offer-image-frame{height:160px!important;min-height:160px!important;max-height:160px!important;padding:7px!important}
+  #homePromotionsPreview .member-offer-image-frame{height:160px!important;min-height:160px!important;max-height:160px!important;padding:0!important}
   #homeCoursesPreview .offer-card > .panel-title,
   #homePromotionsPreview .offer-card > .panel-title{font-size:14px!important;padding:10px 10px 4px!important}
   #homeCoursesPreview .offer-card > .notice,
@@ -3583,9 +3583,9 @@ function renderMemberOfferCards(items,box,emptyText,type){
       const frame=document.createElement('div');frame.className='member-offer-image-frame';
       frame.style.width='100%';frame.style.aspectRatio='16 / 9';frame.style.maxHeight='220px';
       frame.style.display='flex';frame.style.alignItems='center';frame.style.justifyContent='center';
-      frame.style.overflow='hidden';frame.style.background='#f3eee3';frame.style.borderRadius='14px';frame.style.marginBottom='12px';
+      frame.style.overflow='hidden';frame.style.padding='0';frame.style.background='#fff';frame.style.borderRadius='0';frame.style.marginBottom='12px';
       const img=document.createElement('img');img.className='member-offer-image';img.alt=item.title||'';img.loading='lazy';img.referrerPolicy='no-referrer';
-      img.style.width='100%';img.style.height='100%';img.style.objectFit='contain';img.style.objectPosition='center';
+      img.style.width='100%';img.style.height='100%';img.style.objectFit='cover';img.style.objectPosition='center';img.style.display='block';
       const candidates=getMemberOfferImageCandidates(offerImage);
       let candidateIndex=0;
       img.onerror=function(){
