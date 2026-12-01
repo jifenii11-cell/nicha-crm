@@ -1394,6 +1394,96 @@ body{
   box-sizing:border-box!important;
   margin:0 0 13px!important;
 }
+
+
+/* NICHA — final image framing for member special courses (Index only) */
+.home-offer-row .panel,
+.home-promo-row .panel{
+  min-height:178px!important;
+  grid-template-columns:minmax(0,42%) minmax(0,1fr)!important;
+  grid-template-rows:auto auto auto!important;
+  align-items:stretch!important;
+  padding:0!important;
+  overflow:hidden!important;
+}
+.home-offer-row .panel img,
+.home-promo-row .panel img{
+  grid-column:1!important;
+  grid-row:1 / 4!important;
+  display:block!important;
+  width:100%!important;
+  height:178px!important;
+  min-height:178px!important;
+  max-height:178px!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  padding:9px!important;
+  box-sizing:border-box!important;
+  background:linear-gradient(145deg,#faf7f0,#e9e1d0)!important;
+  border:0!important;
+  border-right:1px solid #b9a36b!important;
+  border-radius:0!important;
+  margin:0!important;
+}
+.home-offer-row .panel .panel-title,
+.home-promo-row .panel .panel-title{
+  grid-column:2!important;
+  grid-row:1!important;
+  align-self:end!important;
+  padding:13px 13px 5px!important;
+  line-height:1.4!important;
+  overflow-wrap:anywhere;
+}
+.home-offer-row .panel .notice,
+.home-promo-row .panel .notice{
+  grid-column:2!important;
+  padding:4px 13px 8px!important;
+  line-height:1.5!important;
+  overflow-wrap:anywhere;
+}
+.home-offer-row .panel .notice:first-of-type,
+.home-promo-row .panel .notice:first-of-type{grid-row:2!important}
+.home-offer-row .panel .notice:last-child,
+.home-promo-row .panel .notice:last-child{grid-row:3!important;align-self:start!important}
+#memberOffersPage .member-offer-image-frame{
+  width:100%!important;
+  aspect-ratio:16/9!important;
+  max-height:260px!important;
+  min-height:0!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+  padding:8px!important;
+  box-sizing:border-box!important;
+  background:linear-gradient(145deg,#faf7f0,#e9e1d0)!important;
+  border:1px solid #e3d8c2!important;
+  border-radius:15px!important;
+  margin:0 0 13px!important;
+}
+#memberOffersPage .member-offer-image{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:9px!important;
+  background:transparent!important;
+}
+@media(max-width:390px){
+  .home-offer-row .panel,.home-promo-row .panel{min-height:164px!important}
+  .home-offer-row .panel img,.home-promo-row .panel img{
+    height:164px!important;min-height:164px!important;max-height:164px!important;padding:6px!important;
+  }
+  .home-offer-row .panel .panel-title,.home-promo-row .panel .panel-title{font-size:14px!important;padding:10px 10px 4px!important}
+  .home-offer-row .panel .notice,.home-promo-row .panel .notice{font-size:10px!important;padding:3px 10px 6px!important}
+}
+
 </style>
 </head>
 
@@ -3411,11 +3501,11 @@ function renderMemberOfferCards(items,box,emptyText,type){
     card.style.marginBottom='12px';
     const offerImage=String(item.image||item.imageUrl||item.imageURL||item.photoUrl||item.photo||'').trim();
     if(offerImage){
-      const frame=document.createElement('div');
+      const frame=document.createElement('div');frame.className='member-offer-image-frame';
       frame.style.width='100%';frame.style.aspectRatio='16 / 9';frame.style.maxHeight='220px';
       frame.style.display='flex';frame.style.alignItems='center';frame.style.justifyContent='center';
       frame.style.overflow='hidden';frame.style.background='#f3eee3';frame.style.borderRadius='14px';frame.style.marginBottom='12px';
-      const img=document.createElement('img');img.alt=item.title||'';img.loading='lazy';img.referrerPolicy='no-referrer';
+      const img=document.createElement('img');img.className='member-offer-image';img.alt=item.title||'';img.loading='lazy';img.referrerPolicy='no-referrer';
       img.style.width='100%';img.style.height='100%';img.style.objectFit='contain';img.style.objectPosition='center';
       const candidates=getMemberOfferImageCandidates(offerImage);
       let candidateIndex=0;
