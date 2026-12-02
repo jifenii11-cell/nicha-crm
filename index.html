@@ -3827,7 +3827,11 @@ async function nichaLoadNotifications_(showLoading){
     nichaNotificationSetDot_(data.unreadCount||0);
     nichaRenderNotifications_();
   }catch(err){
-    if(list)list.innerHTML='<div class="nicha-notification-empty">โหลดการแจ้งเตือนไม่สำเร็จ<br>กรุณาลองกดกระดิ่งอีกครั้ง</div>';
+    if(list)list.innerHTML=
+      '<div class="nicha-notification-empty">' +
+      'โหลดการแจ้งเตือนไม่สำเร็จ<br>' +
+      nichaNotificationEscape_(err && err.message ? err.message : 'ไม่ทราบสาเหตุ') +
+      '</div>';
     console.warn('NICHA notifications:',err);
   }
 }
