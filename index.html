@@ -1563,6 +1563,25 @@ body{
   #homePromotionsPreview .offer-card > .notice{font-size:10px!important;padding:3px 10px 6px!important}
 }
 
+
+/* NICHA MEMBER NOTIFICATIONS — isolated UI module */
+.nicha-notification-overlay{position:fixed;inset:0;z-index:99999;background:rgba(18,22,13,.62);display:none;align-items:flex-start;justify-content:center;padding:22px 12px;overflow-y:auto}
+.nicha-notification-overlay.open{display:flex}
+.nicha-notification-panel{width:min(100%,480px);background:#fbf8f0;border:1px solid #c6a36b;border-radius:22px;box-shadow:0 18px 55px #0005;overflow:hidden;color:#303323;margin:auto 0}
+.nicha-notification-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 18px 14px;background:linear-gradient(135deg,#414936,#252b1b);color:#f8f1df}
+.nicha-notification-heading{font-family:Georgia,"Noto Serif Thai",serif;font-size:20px;letter-spacing:.3px}
+.nicha-notification-sub{font-size:12px;color:#e1d2ae;margin-top:3px}
+.nicha-notification-close{border:1px solid #d9c58c66;background:#ffffff12;color:#fff;border-radius:50%;width:36px;height:36px;font-size:22px;cursor:pointer;flex:0 0 auto}
+.nicha-notification-list{padding:12px;display:grid;gap:10px;max-height:min(68vh,620px);overflow:auto}
+.nicha-notification-item{border:1px solid #e4dac7;border-radius:15px;padding:14px;background:#fffdf8;cursor:pointer;text-align:left;width:100%;color:inherit}
+.nicha-notification-item.unread{border-color:#bda06a;background:#f8f0df;box-shadow:inset 3px 0 #bda06a}
+.nicha-notification-item-title{font-weight:700;font-size:15px;line-height:1.45;display:flex;align-items:center;gap:7px}
+.nicha-notification-unread{display:inline-block;width:7px;height:7px;border-radius:50%;background:#b68d45;flex:0 0 auto}
+.nicha-notification-message{font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:7px;color:#555744}
+.nicha-notification-date{font-size:11px;color:#8a8778;margin-top:9px}
+.nicha-notification-empty,.nicha-notification-loading{padding:30px 16px;text-align:center;color:#777765;font-size:13px}
+@media(max-width:420px){.nicha-notification-overlay{padding:12px 8px}.nicha-notification-head{padding:15px}.nicha-notification-list{padding:9px}}
+
 </style>
 </head>
 
@@ -1579,7 +1598,7 @@ body{
         <div class="brand-sub">NICHA SPA MEMBER</div>
       </div>
     </div>
-    <button class="top-icon notification-trigger" type="button" aria-label="การแจ้งเตือน" onclick="showToast('ไม่มีการแจ้งเตือนใหม่')">♧<span class="notification-dot">2</span></button>
+    <button class="top-icon notification-trigger" type="button" aria-label="การแจ้งเตือน" onclick="nichaOpenNotifications()">♧<span class="notification-dot" id="nichaNotificationDot" style="display:none">0</span></button>
   </div>
   <div class="member-menu" id="memberMenu">
     <button onclick="showPage('memberPage');toggleMemberMenu(false)">ข้อมูลสมาชิก</button>
@@ -2161,6 +2180,7 @@ async function loadMember(){
       document.getElementById('homeContent').classList.remove('hidden');
       document.getElementById('connectionStatus').textContent='เชื่อมต่อแล้ว';
       loadMemberOffers();
+      nichaLoadNotifications_(false);
     }else{
       member=null;
       document.getElementById('registerBox').classList.remove('hidden');
@@ -3765,6 +3785,84 @@ function renderHomeOfferPreviews(){
   if(courseBox)renderMemberOfferCards(memberOffersCache.courses,courseBox,'ยังไม่มีคอร์สพิเศษสำหรับสมาชิก','course');
   if(promoBox)renderMemberOfferCards(memberOffersCache.promotions,promoBox,'ยังไม่มีโปรโมชั่นสำหรับคุณ','promotion');
 }
+</script>
+
+
+<div class="nicha-notification-overlay" id="nichaNotificationOverlay" role="dialog" aria-modal="true" aria-label="การแจ้งเตือนสมาชิก" onclick="if(event.target===this)nichaCloseNotifications()">
+  <section class="nicha-notification-panel">
+    <div class="nicha-notification-head">
+      <div><div class="nicha-notification-heading">การแจ้งเตือน</div><div class="nicha-notification-sub">ข่าวสารและสิทธิพิเศษจาก NICHA</div></div>
+      <button class="nicha-notification-close" type="button" aria-label="ปิด" onclick="nichaCloseNotifications()">×</button>
+    </div>
+    <div class="nicha-notification-list" id="nichaNotificationList"><div class="nicha-notification-loading">กำลังโหลดการแจ้งเตือน…</div></div>
+  </section>
+</div>
+<script>
+/* NICHA MEMBER NOTIFICATIONS — only uses the separate MemberNotifications API */
+let nichaNotificationsCache=[];
+let nichaNotificationBusy=false;
+function nichaNotificationToken_(){
+  try{return window.liff&&typeof liff.getAccessToken==='function'?liff.getAccessToken():'';}catch(_){return '';}
+}
+function nichaNotificationEscape_(value){
+  const el=document.createElement('div');el.textContent=String(value==null?'':value);return el.innerHTML;
+}
+function nichaNotificationDate_(value){
+  if(!value)return '';const d=new Date(value);if(Number.isNaN(d.getTime()))return '';
+  return d.toLocaleString('th-TH',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+function nichaNotificationSetDot_(count){
+  const dot=document.getElementById('nichaNotificationDot');if(!dot)return;
+  const n=Math.max(0,Number(count)||0);dot.textContent=n>99?'99+':String(n);dot.style.display=n?'block':'none';
+}
+async function nichaLoadNotifications_(showLoading){
+  const list=document.getElementById('nichaNotificationList');
+  if(showLoading&&list)list.innerHTML='<div class="nicha-notification-loading">กำลังโหลดการแจ้งเตือน…</div>';
+  const token=nichaNotificationToken_();
+  if(!token){nichaNotificationSetDot_(0);if(list)list.innerHTML='<div class="nicha-notification-empty">กรุณาเปิดหน้านี้ผ่าน LINE เพื่อดูการแจ้งเตือน</div>';return;}
+  try{
+    const data=await jsonp('getMemberNotifications',{accessToken:token},{timeout:12000,attempts:1});
+    if(!data||!data.success)throw new Error(data&&data.message?data.message:'โหลดการแจ้งเตือนไม่สำเร็จ');
+    nichaNotificationsCache=Array.isArray(data.notifications)?data.notifications:[];
+    nichaNotificationSetDot_(data.unreadCount||0);
+    nichaRenderNotifications_();
+  }catch(err){
+    if(list)list.innerHTML='<div class="nicha-notification-empty">โหลดการแจ้งเตือนไม่สำเร็จ<br>กรุณาลองกดกระดิ่งอีกครั้ง</div>';
+    console.warn('NICHA notifications:',err);
+  }
+}
+function nichaRenderNotifications_(){
+  const list=document.getElementById('nichaNotificationList');if(!list)return;
+  if(!nichaNotificationsCache.length){list.innerHTML='<div class="nicha-notification-empty">ยังไม่มีการแจ้งเตือน</div>';nichaNotificationSetDot_(0);return;}
+  const unread=nichaNotificationsCache.filter(n=>!n.isRead).length;nichaNotificationSetDot_(unread);
+  list.innerHTML=nichaNotificationsCache.map(n=>{
+    const id=nichaNotificationEscape_(n.id);const title=nichaNotificationEscape_(n.title||'แจ้งเตือนจาก NICHA');
+    const message=nichaNotificationEscape_(n.message||'');const date=nichaNotificationEscape_(nichaNotificationDate_(n.createdAt));
+    return '<button type="button" class="nicha-notification-item '+(n.isRead?'':'unread')+'" data-notification-id="'+id+'" onclick="nichaReadNotification(\''+id.replace(/\\/g,'\\\\').replace(/'/g,"\\'")+'\')">'+
+      '<div class="nicha-notification-item-title">'+(n.isRead?'':'<span class="nicha-notification-unread"></span>')+title+'</div>'+
+      '<div class="nicha-notification-message">'+message+'</div><div class="nicha-notification-date">'+date+'</div></button>';
+  }).join('');
+}
+async function nichaOpenNotifications(){
+  const overlay=document.getElementById('nichaNotificationOverlay');if(!overlay)return;
+  overlay.classList.add('open');document.body.style.overflow='hidden';
+  await nichaLoadNotifications_(true);
+}
+function nichaCloseNotifications(){
+  const overlay=document.getElementById('nichaNotificationOverlay');if(overlay)overlay.classList.remove('open');document.body.style.overflow='';
+}
+async function nichaReadNotification(notificationId){
+  if(nichaNotificationBusy)return;nichaNotificationBusy=true;
+  try{
+    const token=nichaNotificationToken_();if(!token)throw new Error('ไม่พบการเชื่อมต่อ LINE');
+    const data=await jsonp('markMemberNotificationRead',{accessToken:token,notificationId:notificationId},{timeout:12000,attempts:1});
+    if(!data||!data.success)throw new Error(data&&data.message?data.message:'ทำเครื่องหมายอ่านแล้วไม่สำเร็จ');
+    const item=nichaNotificationsCache.find(n=>String(n.id)===String(notificationId));if(item)item.isRead=true;
+    nichaRenderNotifications_();
+  }catch(err){showToast(err.message||'ทำเครื่องหมายอ่านแล้วไม่สำเร็จ');}
+  finally{nichaNotificationBusy=false;}
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')nichaCloseNotifications();});
 </script>
 
 </body>
