@@ -3848,9 +3848,46 @@ function nichaRenderNotifications_(){
   }).join('');
 }
 async function nichaOpenNotifications(){
-  const overlay=document.getElementById('nichaNotificationOverlay');if(!overlay)return;
-  overlay.classList.add('open');document.body.style.overflow='hidden';
+  const overlay=document.getElementById('nichaNotificationOverlay');
+  if(!overlay)return;
+
+  overlay.classList.add('open');
+  document.body.style.overflow='hidden';
+
+  // โหลดรายการแจ้งเตือนก่อนทำเครื่องหมายอ่าน
   await nichaLoadNotifications_(true);
+
+  const token=nichaNotificationToken_();
+  if(!token || nichaNotificationBusy)return;
+
+  const unreadItems=nichaNotificationsCache.filter(n=>!n.isRead);
+  if(!unreadItems.length){
+    nichaNotificationSetDot_(0);
+    return;
+  }
+
+  nichaNotificationBusy=true;
+  try{
+    // ใช้ API เดิม ทำเครื่องหมายอ่านทีละรายการเพื่อไม่ให้คำขอชนกัน
+    for(const item of unreadItems){
+      const data=await jsonp(
+        'markMemberNotificationRead',
+        {accessToken:token,notificationId:item.id},
+        {timeout:12000,attempts:1}
+      );
+      if(!data || !data.success){
+        throw new Error(data&&data.message?data.message:'ทำเครื่องหมายอ่านการแจ้งเตือนไม่สำเร็จ');
+      }
+      item.isRead=true;
+    }
+    nichaRenderNotifications_();
+    nichaNotificationSetDot_(0);
+  }catch(err){
+    showToast(err&&err.message?err.message:'อัปเดตการแจ้งเตือนไม่สำเร็จ');
+    nichaRenderNotifications_();
+  }finally{
+    nichaNotificationBusy=false;
+  }
 }
 function nichaCloseNotifications(){
   const overlay=document.getElementById('nichaNotificationOverlay');if(overlay)overlay.classList.remove('open');document.body.style.overflow='';
